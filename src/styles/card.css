@@ -12,9 +12,8 @@
   border: 1px solid transparent;
   border-radius: var(--radius-xl);
   background: transparent;
-  box-shadow: 0 0 0 0 transparent;
   overflow: clip;
-  transition-property: background-color, border-color, box-shadow;
+  transition-property: background-color, border-color;
   transition-duration: var(--motion-duration);
   transition-timing-function: var(--motion-ease);
 }
@@ -49,7 +48,6 @@
     var(--celestial-surface) 58%,
     color-mix(in oklab, var(--accent) 5%, transparent)
   );
-  box-shadow: 0 1rem 3rem -1.5rem color-mix(in oklab, var(--primary) 24%, transparent);
 }
 
 .card-overlay {
@@ -220,7 +218,6 @@
   [data-slot="card"][data-clickable]:hover {
     border-color: var(--border);
     background-color: color-mix(in oklab, var(--muted) 52%, transparent);
-    box-shadow: 0 0.75rem 2rem -1.25rem color-mix(in oklab, var(--ring) 24%, transparent);
   }
 
   [data-slot="card"][data-clickable]:hover [data-slot="card-title"] {

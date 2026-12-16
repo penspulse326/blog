@@ -3,10 +3,9 @@
 
   position: relative;
   margin-block: 1.5rem;
-  padding: 0.875rem 1.125rem;
-  border-radius: var(--radius-md);
-  border: 1px solid color-mix(in oklab, var(--callout-color) 32%, var(--border));
-  background-color: color-mix(in oklab, var(--callout-color) 6%, var(--muted));
+  padding-block: 0.5rem;
+  padding-inline: 1rem 0;
+  border-inline-start: 4px solid var(--callout-color);
   font-size: var(--step-0);
   line-height: 1.7;
 
@@ -49,12 +48,13 @@
   }
 }
 
-[data-callout="note"] {
+[data-callout="note"],
+[data-callout="info"] {
   --callout-color: light-dark(oklch(48% 0.16 250deg), oklch(76% 0.14 250deg));
 }
 
 [data-callout="abstract"] {
-  --callout-color: light-dark(oklch(48% 0.14 200deg), oklch(76% 0.13 200deg));
+  --callout-color: light-dark(oklch(43% 0.14 200deg), oklch(76% 0.13 200deg));
 }
 
 [data-callout="tip"] {
@@ -69,7 +69,8 @@
   --callout-color: light-dark(oklch(50% 0.16 75deg), oklch(78% 0.15 75deg));
 }
 
-[data-callout="caution"] {
+[data-callout="caution"],
+[data-callout="danger"] {
   --callout-color: light-dark(oklch(48% 0.2 25deg), oklch(76% 0.18 25deg));
 }
 

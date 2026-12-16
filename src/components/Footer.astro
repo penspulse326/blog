@@ -1,25 +1,37 @@
 ---
+import { FOOTER, NAV_LINKS, PROFILE } from "../site.config";
+
+const currentYear = new Date().getFullYear();
+const yearDisplay =
+  currentYear > FOOTER.startYear ? `${FOOTER.startYear}–${currentYear}` : `${FOOTER.startYear}`;
 ---
 
 <footer class="site-footer">
   <div class="footer-inner">
     <p class="footer-copy">
-      &copy; 2026 <a href="/">Pen's Pulse</a>. Built with Astro 7 &amp; OKLCH tokens. Inspired by{" "}
-      <a href="https://github.com/mychiffonn/myscholar" target="_blank" rel="noopener noreferrer">
-        My Scholar
+      &copy; {yearDisplay} <a href="/">{FOOTER.copyrightOwner}</a>. Built with{" "}
+      <a href="https://astro.build/" target="_blank" rel="noopener noreferrer">
+        Astro
       </a>
-      .
+      . Theme inspired by{" "}
+      <a href={FOOTER.inspiredBy.href} target="_blank" rel="noopener noreferrer">
+        {FOOTER.inspiredBy.label}
+      </a>{" "}
+      ({FOOTER.inspiredBy.license}).
     </p>
     <div class="footer-links">
-      <a href="/blog">文章</a>
+      {NAV_LINKS.map((item, index) => (
+        <>
+          {index > 0 && <span class="footer-dot">·</span>}
+          <a href={item.href}>{item.label}</a>
+        </>
+      ))}
       <span class="footer-dot">·</span>
-      <a href="/plans">主題計劃</a>
-      <span class="footer-dot">·</span>
-      <a href="/notes">筆記</a>
-      <span class="footer-dot">·</span>
-      <a href="https://myscholar.pages.dev/" target="_blank" rel="noopener noreferrer">
-        Reference Demo
+      <a href={PROFILE.github} target="_blank" rel="noopener noreferrer">
+        GitHub
       </a>
+      <span class="footer-dot">·</span>
+      <a href={`mailto:${PROFILE.email}`}>Email</a>
     </div>
   </div>
 </footer>
@@ -55,6 +67,7 @@
     display: flex;
     align-items: center;
     gap: 0.5rem;
+    flex-wrap: wrap;
 
     a {
       color: var(--muted-foreground);

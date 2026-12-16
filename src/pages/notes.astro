@@ -1,9 +1,11 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Breadcrumb from "../components/Breadcrumb.astro";
+import PageHeader from "../components/PageHeader.astro";
 import TaxonomyChip from "../components/TaxonomyChip.astro";
 import NoteCard from "../components/NoteCard.astro";
 import { getAllNotes, getSortedNoteCategories } from "../lib/content";
+import { SECTIONS, SITE } from "../site.config";
 
 const allNotes = await getAllNotes();
 const sortedCategories = getSortedNoteCategories(allNotes);
@@ -20,11 +22,13 @@ const recentNotes = [...allNotes]
 ---
 
 <Layout
-  title="筆記 — Pen's Pulse"
-  description="Pen's Pulse — 工程隨筆與技術筆記。涵蓋 JavaScript、React、NestJS、CSS、SQL 與前端架構。"
-  currentPath="/notes"
+  title={`${SECTIONS.notes.title} — ${SITE.title}`}
+  description={SECTIONS.notes.metaDescription}
+  currentPath={SECTIONS.notes.href}
 >
-  <Breadcrumb items={[{ label: "筆記", icon: "notes" }]} />
+  <Breadcrumb items={[{ label: SECTIONS.notes.title, icon: "notes" }]} />
+
+  <PageHeader title={SECTIONS.notes.title} description={SECTIONS.notes.description} />
 
   {sortedCategories.length > 0 && (
     <nav class="notes-filters" aria-label="依主題瀏覽筆記">

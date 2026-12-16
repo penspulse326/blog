@@ -1,11 +1,18 @@
 ---
+import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
 import Icon from "../components/Icon.astro";
 import PreviewCard from "../components/PreviewCard.astro";
-import { getAllBlogPosts, SERIES_META } from "../lib/content";
+import TaxonomyChip from "../components/TaxonomyChip.astro";
+import avatarImage from "../assets/avatar.png";
+import { getAllBlogPosts, getAllNotes, getSortedNoteCategories, SERIES_META } from "../lib/content";
+import { PROFILE, SECTIONS, SITE } from "../site.config";
 
 const allPosts = await getAllBlogPosts();
 const essays = allPosts.slice(0, 3);
+
+const allNotes = await getAllNotes();
+const noteCategories = getSortedNoteCategories(allNotes);
 
 const featuredPlans = Object.entries(SERIES_META).map(([key, meta]) => ({
   key,
@@ -17,76 +24,110 @@ const featuredPlans = Object.entries(SERIES_META).map(([key, meta]) => ({
 }));
 ---
 
-<Layout
-  title="Pen's Pulse — Software Engineer Journal"
-  description="Pen's Pulse — Software engineering journal, systems architecture, distributed engines, and digital garden notes."
-  currentPath="/"
->
-  <!-- Profile Article Matching My Scholar -->
+<Layout title={SITE.homeTitle} description={SITE.description} currentPath="/">
+  <!-- Profile Section -->
   <article id="profile">
     <header class="profile-header">
       <div class="profile-avatar">
-        <Icon name="quill" size={32} />
+        <Image
+          src={avatarImage}
+          alt={PROFILE.name}
+          width={200}
+          height={200}
+          loading="eager"
+          fetchpriority="high"
+        />
       </div>
       <div class="profile-content">
         <div class="profile-heading">
-          <h1 class="profile-name">Vincent</h1>
-          <p class="profile-tagline">
-            Systems engineer exploring distributed consensus, high-throughput storage engines, and
-            low-latency runtime architecture.
-          </p>
+          <h1 class="profile-name">{PROFILE.name}</h1>
+          <p class="profile-tagline">{PROFILE.tagline}</p>
         </div>
+
+        <section class="profile-experiences" aria-label="經歷">
+          <h2 class="meta-heading">經歷</h2>
+          <ul class="meta-list">
+            {PROFILE.experiences.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </section>
       </div>
     </header>
 
     <div class="prose">
+      <p>我是 Shin，在 2024 年 6 月轉職成為前端工程師，至今仍在工作崗位上努力不被 AI 淘汰 XD</p>
       <p>
-        Welcome to my digital workshop. This site operates as an editorial archive for rigorous
-        engineering essays, postmortems, and technical investigations. Designed with academic
-        restraint, high-contrast typography, and zero marketing clutter.
+        有一點點設計背景，也在
+        <a
+          href="https://ithelp.ithome.com.tw/users/20169019/ironman/8482"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          2025 iT 邦幫忙鐵人賽
+        </a>
+        寫過小型的全端專案，所以對跨領域溝通還算是有心得。
+      </p>
+      <p>
+        2024 年 7 月開始與六角學院合作，擔任約聘專題教練，輔導過<strong>切版專題班</strong>、
+        <strong>React 專題班</strong>、<strong>Node.js 全端專題班</strong>，主要以
+        <strong>專案規劃</strong>、<strong>可行性評估</strong>、<strong>產品展示</strong>
+        等管理層面來協助學生完成網站專題。
       </p>
     </div>
 
-    <footer class="profile-footer">
-      <span class="email-link">
-        <Icon name="mail" size={16} />
-        <button
-          type="button"
-          id="copy-email-btn"
-          class="copy-email-button"
-          data-copy="vincent@example.dev"
-          title="Copy email address"
-        >
-          <span id="copy-email-text">vincent@example.dev</span>
-        </button>
-      </span>
-      <ul class="profile-social-links">
-        <li>
-          <a
-            href="https://github.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="profile-icon-btn"
-            aria-label="GitHub"
+    <div class="profile-meta-grid" aria-label="聯絡方式與使用技術">
+      <footer class="meta-block profile-footer">
+        <h2 class="meta-heading">聯絡方式</h2>
+        <span class="email-link">
+          <Icon name="mail" size={16} />
+          <button
+            type="button"
+            id="copy-email-btn"
+            class="copy-email-button"
+            data-copy={PROFILE.email}
+            title="複製信箱地址"
           >
-            <Icon name="github" size={16} />
-          </a>
-        </li>
-        <li>
-          <a href="/blog" class="profile-icon-btn" aria-label="Articles Feed">
-            <Icon name="rss" size={16} />
-          </a>
-        </li>
-      </ul>
-    </footer>
+            <span id="copy-email-text">{PROFILE.email}</span>
+          </button>
+        </span>
+        <ul class="profile-social-links">
+          <li>
+            <a
+              href={PROFILE.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="profile-icon-btn"
+              aria-label="GitHub"
+            >
+              <Icon name="github" size={16} />
+            </a>
+          </li>
+          <li>
+            <a href="/blog" class="profile-icon-btn" aria-label="文章列表">
+              <Icon name="rss" size={16} />
+            </a>
+          </li>
+        </ul>
+      </footer>
+
+      <section class="meta-block">
+        <h2 class="meta-heading">使用技術</h2>
+        <ul class="meta-tags">
+          {PROFILE.techStack.map((skill) => (
+            <li class="meta-tag">{skill}</li>
+          ))}
+        </ul>
+      </section>
+    </div>
   </article>
 
-  <!-- Latest Technical Essays Section -->
+  <!-- Latest Essays Section -->
   <section id="essays" class="section-block">
     <div class="section-heading">
-      <h2 class="section-title">最新文章</h2>
-      <a href="/blog" class="section-more">
-        <span>see all</span>
+      <h2 class="section-title">{SECTIONS.blog.homeTitle}</h2>
+      <a href={SECTIONS.blog.href} class="section-more">
+        <span>查看全部</span>
         <Icon name="arrow-right" size={13} />
       </a>
     </div>
@@ -101,9 +142,9 @@ const featuredPlans = Object.entries(SERIES_META).map(([key, meta]) => ({
   <!-- Selected Plans Section -->
   <section id="plans" class="section-block">
     <div class="section-heading">
-      <h2 class="section-title">主題計劃</h2>
-      <a href="/plans" class="section-more">
-        <span>see all</span>
+      <h2 class="section-title">{SECTIONS.plans.homeTitle}</h2>
+      <a href={SECTIONS.plans.href} class="section-more">
+        <span>查看全部</span>
         <Icon name="arrow-right" size={13} />
       </a>
     </div>
@@ -118,7 +159,7 @@ const featuredPlans = Object.entries(SERIES_META).map(([key, meta]) => ({
               </h3>
               <span class="status-indicator">{plan.status}</span>
             </div>
-            <a href={plan.link} class="source-link" aria-label={`View ${plan.name} on Plans page`}>
+            <a href={plan.link} class="source-link" aria-label={`前往主題計劃查看 ${plan.name}`}>
               <span>查看計劃</span>
               <Icon name="chevron-right" size={12} />
             </a>
@@ -133,6 +174,28 @@ const featuredPlans = Object.entries(SERIES_META).map(([key, meta]) => ({
     </div>
   </section>
 
+  <!-- Notes Topics Section -->
+  <section id="notes" class="section-block">
+    <div class="section-heading">
+      <h2 class="section-title">{SECTIONS.notes.homeTitle}</h2>
+      <a href={SECTIONS.notes.href} class="section-more">
+        <span>查看全部</span>
+        <Icon name="arrow-right" size={13} />
+      </a>
+    </div>
+
+    <div class="notes-topic-chips">
+      {noteCategories.map(({ category, count }) => (
+        <TaxonomyChip
+          href={`/notes/tags/${category}`}
+          label={category}
+          count={count}
+          countNoun="篇"
+        />
+      ))}
+    </div>
+  </section>
+
   <!-- Copy Email Script -->
   <script>
     function setupCopyEmail() {
@@ -140,13 +203,17 @@ const featuredPlans = Object.entries(SERIES_META).map(([key, meta]) => ({
       const copyEmailText = document.getElementById("copy-email-text");
       if (copyEmailBtn && copyEmailText && !copyEmailBtn.dataset.bound) {
         copyEmailBtn.dataset.bound = "true";
+        let resetTimer: number | undefined;
         copyEmailBtn.addEventListener("click", async () => {
-          const email = copyEmailBtn.getAttribute("data-copy") || "";
+          const email = copyEmailBtn.getAttribute("data-copy") || "penspulse@gmail.com";
           try {
             await navigator.clipboard.writeText(email);
-            copyEmailText.textContent = "Copied to clipboard!";
-            setTimeout(() => {
-              copyEmailText.textContent = "vincent@example.dev";
+            copyEmailText.textContent = "已複製信箱！";
+            if (resetTimer !== undefined) {
+              window.clearTimeout(resetTimer);
+            }
+            resetTimer = window.setTimeout(() => {
+              copyEmailText.textContent = email;
             }, 2000);
           } catch {
             copyEmailText.textContent = email;
@@ -170,38 +237,57 @@ const featuredPlans = Object.entries(SERIES_META).map(([key, meta]) => ({
   .profile-header {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
     gap: var(--space-s);
 
     @media (width >= 40rem) {
       flex-direction: row;
-      align-items: center;
+      align-items: flex-start;
       gap: var(--space-m);
     }
   }
 
   .profile-avatar {
     flex-shrink: 0;
-    width: 4.5rem;
-    height: 4.5rem;
+    inline-size: 7rem;
+    block-size: 7rem;
+    align-self: center;
+    overflow: hidden;
     border-radius: var(--radius-full);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: color-mix(in oklab, var(--primary) 12%, var(--muted));
-    border: 1px solid color-mix(in oklab, var(--primary) 28%, var(--border));
-    color: var(--primary);
+    background: var(--muted);
+    border: 1px solid var(--border);
+
+    @media (width >= 40rem) {
+      inline-size: 12.5rem;
+      block-size: 12.5rem;
+      align-self: flex-start;
+    }
+
+    img {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+    }
   }
 
   .profile-content {
     display: flex;
+    flex: 1;
+    min-inline-size: 0;
     flex-direction: column;
+    gap: var(--space-s);
   }
 
   .profile-heading {
     display: flex;
     flex-direction: column;
     gap: 0.375rem;
+  }
+
+  .profile-experiences {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
   }
 
   .profile-name {
@@ -219,14 +305,68 @@ const featuredPlans = Object.entries(SERIES_META).map(([key, meta]) => ({
     margin: 0;
   }
 
-  .profile-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    flex-wrap: wrap;
-    padding-top: 1rem;
+  .profile-meta-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-m);
+    padding-block-start: var(--space-s);
     border-top: 1px solid color-mix(in oklab, var(--border) 60%, transparent);
+
+    @media (width >= 40rem) {
+      grid-template-columns: 1fr 1.5fr;
+      gap: var(--space-m);
+    }
+  }
+
+  .meta-block {
+    display: flex;
+    min-inline-size: 0;
+    flex-direction: column;
+    gap: var(--space-2xs);
+  }
+
+  .meta-heading {
+    font-size: var(--step-xs);
+    font-weight: var(--font-weight-medium);
+    color: var(--muted-foreground);
+    letter-spacing: 0.04em;
+    margin: 0;
+  }
+
+  .meta-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: var(--step-xs);
+    color: var(--foreground);
+  }
+
+  .meta-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .meta-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.15rem 0.5rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--muted);
+    border: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: var(--step-xs);
+    color: var(--foreground);
+  }
+
+  .profile-footer {
+    align-items: flex-start;
   }
 
   .email-link {
@@ -297,7 +437,6 @@ const featuredPlans = Object.entries(SERIES_META).map(([key, meta]) => ({
   .section-heading {
     display: flex;
     align-items: baseline;
-    justify-content: space-between;
     gap: var(--space-s);
     border-bottom: 1px solid var(--border);
     padding-bottom: var(--space-2xs);
@@ -314,6 +453,7 @@ const featuredPlans = Object.entries(SERIES_META).map(([key, meta]) => ({
     display: inline-flex;
     align-items: center;
     gap: var(--space-3xs);
+    flex-shrink: 0;
     font-size: var(--step-xs);
     color: var(--muted-foreground);
     text-decoration: none;
@@ -325,6 +465,12 @@ const featuredPlans = Object.entries(SERIES_META).map(([key, meta]) => ({
       color: var(--primary);
       gap: var(--space-2xs);
     }
+  }
+
+  .notes-topic-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs);
   }
 
   /* Card Lists with My Scholar subtle hover depth */
@@ -343,15 +489,11 @@ const featuredPlans = Object.entries(SERIES_META).map(([key, meta]) => ({
     border: 1px solid transparent;
     transition:
       border-color var(--motion-duration) var(--motion-ease),
-      background-color var(--motion-duration) var(--motion-ease),
-      box-shadow var(--motion-duration) var(--motion-ease);
+      background-color var(--motion-duration) var(--motion-ease);
 
     &:hover {
       border-color: color-mix(in oklab, var(--primary) 34%, transparent);
       background-color: color-mix(in oklab, var(--muted) 45%, transparent);
-      box-shadow:
-        0 0 0 1px color-mix(in oklab, var(--primary) 6%, transparent),
-        0 0.75rem 2rem -1.25rem color-mix(in oklab, var(--ring) 24%, transparent);
     }
   }
 

@@ -1,22 +1,12 @@
 ---
 import Icon from "./Icon.astro";
+import { NAV_LINKS, SITE } from "../site.config";
 
 interface Props {
   currentPath?: string;
 }
 
 const { currentPath = Astro.url.pathname } = Astro.props;
-
-export interface NavLink {
-  href: string;
-  label: string;
-}
-
-export const NAV_LINKS: NavLink[] = [
-  { href: "/blog", label: "文章" },
-  { href: "/plans", label: "主題計劃" },
-  { href: "/notes", label: "筆記" },
-];
 
 const normalizePath = (path: string) => path.replace(/\/$/, "") || "/";
 const activeNormalized = normalizePath(currentPath);
@@ -25,8 +15,8 @@ const activeNormalized = normalizePath(currentPath);
 <div id="main-header" class="menu-bar">
   <header class="site-header">
     <div class="site-brand">
-      <a href="/" class="site-title" aria-label="Pen's Pulse 首頁" transition:persist>
-        <span>Pen's Pulse</span>
+      <a href="/" class="site-title" aria-label={`${SITE.title} 首頁`} transition:persist>
+        <span>{SITE.title}</span>
       </a>
     </div>
 
@@ -49,6 +39,18 @@ const activeNormalized = normalizePath(currentPath);
           );
         })}
       </nav>
+
+      <!-- Search Trigger -->
+      <button
+        type="button"
+        class="control-btn"
+        data-search-trigger
+        title="搜尋文章 (⌘K)"
+        aria-label="搜尋文章"
+      >
+        <Icon name="search" size="1.35rem" />
+        <span class="sr-only">搜尋文章</span>
+      </button>
 
       <!-- Mobile Menu Dropdown -->
       <div data-dropdown-root class="mobile-menu-wrapper" data-state="closed">

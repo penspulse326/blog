@@ -69,39 +69,47 @@ export function formatDate(date?: Date): string {
   return `${y}-${m}-${d}`;
 }
 
+function stripMarkdownMarkup(body: string): string {
+  let clean = body.replace(/^---\r?\n[\s\S]*?\r?\n---/, "");
+  clean = clean.replace(/<!--[\s\S]*?-->/g, "");
+  clean = clean.replace(/!\[.*?\]\(.*?\)/g, "");
+  clean = clean.replace(/\[(.*?)\]\(.*?\)/g, "$1");
+  clean = clean.replace(/```[\s\S]*?```/g, "");
+  clean = clean.replace(/^:{3,}.*$/gm, "");
+  clean = clean.replace(/^#+\s+/gm, "");
+  clean = clean.replace(/[*_`~>]/g, "");
+  return clean;
+}
+
+export function stripMarkdownToPlainText(body?: string): string {
+  if (!body) {
+    return "";
+  }
+  return stripMarkdownMarkup(body).replace(/\s+/g, " ").trim();
+}
+
 export function extractExcerpt(body?: string, fallbackDescription?: string): string {
   if (fallbackDescription && fallbackDescription.trim()) {
     return fallbackDescription.trim();
   }
-  if (!body) return "";
+  if (!body) {
+    return "";
+  }
 
-  // Strip frontmatter if present
-  let clean = body.replace(/^---\r?\n[\s\S]*?\r?\n---/, "");
-
-  // Strip HTML / comments
-  clean = clean.replace(/<!--[\s\S]*?-->/g, "");
-
-  // Strip markdown images and links
-  clean = clean.replace(/!\[.*?\]\(.*?\)/g, "");
-  clean = clean.replace(/\[(.*?)\]\(.*?\)/g, "$1");
-
-  // Strip headings and code blocks
-  clean = clean.replace(/```[\s\S]*?```/g, "");
-  clean = clean.replace(/^#+\s+/gm, "");
-  clean = clean.replace(/[*_`~>]/g, "");
-
-  // Take first meaningful non-empty paragraph
-  const paragraphs = clean
+  const clean = stripMarkdownMarkup(body);
+  const firstParagraph = clean
     .split(/\r?\n\r?\n/)
     .map((p) => p.trim())
     .filter((p) => p.length > 0 && !p.startsWith("!"))[0];
 
-  if (!paragraphs) return "";
-
-  if (paragraphs.length > 150) {
-    return paragraphs.slice(0, 147) + "...";
+  if (!firstParagraph) {
+    return "";
   }
-  return paragraphs;
+
+  if (firstParagraph.length > 150) {
+    return firstParagraph.slice(0, 147) + "...";
+  }
+  return firstParagraph;
 }
 
 export function calculateReadingTime(body?: string): string {

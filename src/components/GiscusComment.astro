@@ -1,0 +1,77 @@
+---
+// Giscus 留言元件 (對齊 new-layout 設計系統與 data-theme 主題切換)
+---
+
+<section class="giscus-section" aria-label="文章留言區">
+  <div class="giscus-wrapper"></div>
+</section>
+
+<script>
+  function getTheme(): "dark" | "light" {
+    return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+  }
+
+  function loadGiscus() {
+    const giscusWrapper = document.querySelector<HTMLElement>(".giscus-wrapper");
+    if (!giscusWrapper || giscusWrapper.dataset.loaded === "true") {
+      return;
+    }
+
+    giscusWrapper.dataset.loaded = "true";
+    giscusWrapper.innerHTML = "";
+
+    const script = document.createElement("script");
+    script.src = "https://giscus.app/client.js";
+    script.setAttribute("data-repo", "penspulse326/blog");
+    script.setAttribute("data-repo-id", "R_kgDOH7IBDw");
+    script.setAttribute("data-category", "Announcements");
+    script.setAttribute("data-category-id", "DIC_kwDOH7IBD84CesRY");
+    script.setAttribute("data-mapping", "title");
+    script.setAttribute("data-strict", "0");
+    script.setAttribute("data-reactions-enabled", "1");
+    script.setAttribute("data-emit-metadata", "0");
+    script.setAttribute("data-input-position", "bottom");
+    script.setAttribute("data-theme", getTheme());
+    script.setAttribute("data-lang", "zh-TW");
+    script.setAttribute("crossorigin", "anonymous");
+    script.async = true;
+
+    giscusWrapper.appendChild(script);
+  }
+
+  function syncGiscusTheme() {
+    const iframe = document.querySelector<HTMLIFrameElement>(".giscus-wrapper iframe");
+    if (!iframe?.contentWindow) {
+      return;
+    }
+
+    const theme = getTheme();
+    iframe.contentWindow.postMessage({ giscus: { setConfig: { theme } } }, "https://giscus.app");
+  }
+
+  // Only register one observer per document across ClientRouter transitions
+  const root = document.documentElement;
+  if (!root.dataset.giscusThemeObserver) {
+    root.dataset.giscusThemeObserver = "true";
+    const observer = new MutationObserver(syncGiscusTheme);
+    observer.observe(root, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+  }
+
+  loadGiscus();
+  document.addEventListener("astro:page-load", loadGiscus);
+</script>
+
+<style>
+  .giscus-section {
+    margin-block-start: var(--space-l);
+    padding-block-start: var(--space-l);
+    border-block-start: 1px solid var(--border);
+  }
+
+  .giscus-wrapper {
+    min-block-size: 10rem;
+  }
+</style>

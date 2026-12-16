@@ -5,9 +5,9 @@ colors:
   primary: "oklch(45% 0.13 148deg)"
   accent: "oklch(42% 0.14 148deg)"
   background: "oklch(96.5% 0.006 150deg)"
-  foreground: "oklch(40% 0.03 150deg)"
+  foreground: "oklch(37% 0.03 150deg)"
   muted: "oklch(92.5% 0.006 150deg)"
-  muted-foreground: "oklch(56% 0.02 150deg)"
+  muted-foreground: "oklch(49% 0.02 150deg)"
   border: "oklch(88% 0.005 150deg)"
   ring: "oklch(45% 0.13 148deg)"
 typography:
@@ -98,9 +98,9 @@ The color system is authored natively in the OKLCH color space using CSS `light-
 ### Neutral
 
 - **Sage Paper / Deep Pine Midnight** (`oklch(96.5% 0.006 150deg)` light / `oklch(20% 0.015 155deg)` dark): Canvas background. In light mode, a faint sage paper tone avoids the harsh glare of pure `#ffffff`. In dark mode, a deep pine midnight slate replaces pure `#000000` to prevent stark black/white halation.
-- **Cypress Slate / Pale Sage** (`oklch(40% 0.03 150deg)` light / `oklch(88% 0.03 145deg)` dark): The primary prose and headline color, formulated for maximum legibility while avoiding jarring harshness.
-- **Muted Canvas** (`oklch(92.5% 0.006 150deg)` light / `oklch(26% 0.012 155deg)` dark): Subtly recessed container fill used for code blocks, callout backgrounds, and pill badges.
-- **Muted Foreground** (`oklch(56% 0.02 150deg)` light / `oklch(70% 0.02 145deg)` dark): Secondary metadata, publication dates, reading times, tags, and footer notes.
+- **Cypress Slate / Pale Sage** (`oklch(37% 0.03 150deg)` light / `oklch(88% 0.03 145deg)` dark): The primary prose and headline color, formulated for maximum legibility while avoiding jarring harshness.
+- **Muted Canvas** (`oklch(92.5% 0.006 150deg)` light / `oklch(26% 0.012 155deg)` dark): Subtly recessed container fill used for code blocks and pill badges.
+- **Muted Foreground** (`oklch(49% 0.02 150deg)` light / `oklch(70% 0.02 145deg)` dark): Secondary metadata, publication dates, reading times, tags, and footer notes.
 - **Hairline Border** (`oklch(88% 0.005 150deg)` light / `oklch(100% 0 0deg / 18%)` dark): Hairline divider lines, subtle card perimeters, and table outlines.
 
 ### Named Rules
@@ -145,13 +145,13 @@ The spatial model uses an asymmetric editorial grid anchored by a central readin
 
 Scholar SWE Codex is flat-by-default, utilizing tonal layering and delicate borders instead of drop shadows.
 
-- **Canvas vs. Surface Layering:** Background canvas (`--background`) sits below recessed code blocks and callouts (`--muted`).
+- **Canvas vs. Surface Layering:** Background canvas (`--background`) sits below recessed code blocks (`--muted`).
 - **Hairline Definition:** Structural divisions rely on `1px solid var(--border)` rather than drop shadows.
-- **Interactive Elevation:** State changes (card hover, active pill) do not add heavy 3D shadows; they shift background tone subtly via `color-mix(in oklab, var(--accent) 18%, transparent)` and brighten border luminance.
+- **Interactive Elevation:** State changes (card hover, active pill) do not add 3D shadows; they shift background tone subtly via `color-mix(in oklab, var(--muted) 52%, transparent)` and brighten border luminance.
 
 ### Named Rules
 
-**The Shadowless Discipline.** No fuzzy multi-layer drop shadows (`box-shadow: 0 20px 25px...`). Surfaces declare depth exclusively through subtle background lightness deltas and razor-sharp 1px borders.
+**The Shadowless Discipline.** Inline surfaces and cards declare depth exclusively through subtle background lightness deltas and razor-sharp `1px` borders, reserving subtle elevation shadows strictly for floating overlay elements (such as the fixed desktop TOC panel).
 
 ## Shapes
 
@@ -170,11 +170,11 @@ Scholar SWE Codex is flat-by-default, utilizing tonal layering and delicate bord
 - **Header Bar:** Shows language badge (e.g. `TS`, `RUST`, `GO`), optional filename tab, and an interactive copy button with SVG feedback (`copy` icon swaps to green `check` mark).
 - **Line Numbers & Highlighting:** Muted line numbers aligned left; highlighted lines feature a soft tinted background wash and subtle left indicator bar.
 
-### Callout Boxes (Obsidian & Directive Style)
+### Callout Boxes (Directive Style)
 
-- **Styles:** `:::note`, `:::tip`, `:::warning`
-- **Border & Background:** `1px solid var(--border)` with a 3px solid accent border along the inline-start edge. Background uses `color-mix(in oklab, [accent-color] 8%, var(--muted))`.
-- **Typography:** Margin-block spacing `1em`, title in bold weight, body in body font size.
+- **Styles:** `:::note`, `:::info`, `:::tip`, `:::warning`, `:::danger`, `:::caution`, `:::abstract`, `:::important`, `:::question`, `:::quote` (and 4-colon variants `::::info`, etc.)
+- **Border & Background:** Crisp borderless container with a `4px solid var(--callout-color)` accent bar along the inline-start edge, transparent background (`--background`), `padding-inline: 1rem 0`, and `padding-block: 0.5rem`.
+- **Typography:** Margin-block spacing `1.5rem`, collapsible `<details>/<summary>` with semantic MingCute icon and chevron rotation, body in standard prose font size.
 
 ### Navigation & Masthead
 

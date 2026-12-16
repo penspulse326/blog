@@ -1,8 +1,10 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Breadcrumb from "../components/Breadcrumb.astro";
+import PageHeader from "../components/PageHeader.astro";
 import Icon from "../components/Icon.astro";
 import { getAllPlans, SERIES_META } from "../lib/content";
+import { SECTIONS, SITE } from "../site.config";
 
 const allPlans = await getAllPlans();
 
@@ -20,19 +22,13 @@ const seriesList = seriesKeys.map((key) => {
 ---
 
 <Layout
-  title="主題計劃 — Pen's Pulse"
-  description="Pen's Pulse — 主題計劃彙整。30 天鐵人挑戰、完整全端專案實作與技術架構驗證。"
-  currentPath="/plans"
+  title={`${SECTIONS.plans.title} — ${SITE.title}`}
+  description={SECTIONS.plans.metaDescription}
+  currentPath={SECTIONS.plans.href}
 >
-  <Breadcrumb items={[{ label: "主題計劃" }]} />
+  <Breadcrumb items={[{ label: SECTIONS.plans.title }]} />
 
-  <header class="section-header">
-    <h1 class="page-title">
-      <span>主題計劃</span>
-      <span class="sub-badge">Plans</span>
-    </h1>
-    <p class="page-tagline">記錄針對特定主題、架構或技術挑戰的 30 天深度實踐專案與連載筆記。</p>
-  </header>
+  <PageHeader title={SECTIONS.plans.title} description={SECTIONS.plans.description} />
 
   <section class="series-list">
     {seriesList.map((series) => (
@@ -76,40 +72,6 @@ const seriesList = seriesKeys.map((key) => {
 </Layout>
 
 <style>
-  .section-header {
-    margin-block: var(--space-s);
-  }
-
-  .page-title {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2xs);
-    font-size: var(--step-3);
-    font-weight: var(--font-weight-medium);
-    letter-spacing: var(--tracking-tight);
-    line-height: var(--line-height-tight);
-    margin-block-end: var(--space-2xs);
-  }
-
-  .sub-badge {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.125rem 0.5rem;
-    border-radius: var(--radius-full);
-    background: color-mix(in oklab, var(--primary) 12%, var(--muted));
-    color: var(--primary);
-    border: 1px solid color-mix(in oklab, var(--primary) 25%, var(--border));
-    font-family: var(--font-mono);
-    font-size: var(--step-xs);
-    font-weight: var(--font-weight-medium);
-  }
-
-  .page-tagline {
-    font-size: var(--step-0);
-    line-height: 1.7;
-    color: var(--muted-foreground);
-  }
-
   .series-list {
     display: flex;
     flex-direction: column;

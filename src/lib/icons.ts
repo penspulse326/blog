@@ -12,6 +12,7 @@ export const SEMANTIC_ICONS: Record<string, string> = {
   "chevron-right": "right-line",
   "arrow-right": "arrow-right-line",
   "arrow-left": "arrow-left-line",
+  search: "search-line",
 
   // Brand & Site
   pen: "pen-line",
@@ -34,6 +35,7 @@ export const SEMANTIC_ICONS: Record<string, string> = {
   tip: "bulb-line",
   warning: "alert-line",
   caution: "alert-octagon-line",
+  danger: "alert-octagon-line",
   important: "notification-line",
   abstract: "file-info-line",
   question: "question-line",
@@ -94,4 +96,20 @@ export function resolveIcon(name: string): ResolvedIcon {
     attributes: resolved.attributes,
     body: replaceIDs(resolved.body),
   };
+}
+
+export function escapeHtml(text: string): string {
+  return text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+export function renderIconSvg(name: string): string {
+  const { attributes, body } = resolveIcon(name);
+  const attrs = Object.entries({ ...attributes, "aria-hidden": "true" })
+    .map(([k, v]) => `${k}="${escapeHtml(String(v))}"`)
+    .join(" ");
+  return `<svg ${attrs}>${body}</svg>`;
 }

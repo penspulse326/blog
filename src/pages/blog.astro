@@ -1,9 +1,11 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Breadcrumb from "../components/Breadcrumb.astro";
+import PageHeader from "../components/PageHeader.astro";
 import TaxonomyChip from "../components/TaxonomyChip.astro";
 import PreviewCard from "../components/PreviewCard.astro";
 import { getAllBlogPosts, getSortedBlogTags } from "../lib/content";
+import { SECTIONS, SITE } from "../site.config";
 
 const allPosts = await getAllBlogPosts();
 
@@ -24,11 +26,13 @@ const numTags = sortedTags.length;
 ---
 
 <Layout
-  title="文章 — Pen's Pulse"
-  description="Pen's Pulse — 技術文章典藏。轉職心得、前端工程實踐與開發思考隨筆。"
-  currentPath="/blog"
+  title={`${SECTIONS.blog.title} — ${SITE.title}`}
+  description={SECTIONS.blog.metaDescription}
+  currentPath={SECTIONS.blog.href}
 >
-  <Breadcrumb items={[{ label: "文章", icon: "blog" }]} />
+  <Breadcrumb items={[{ label: SECTIONS.blog.title, icon: "blog" }]} />
+
+  <PageHeader title={SECTIONS.blog.title} description={SECTIONS.blog.description} />
 
   {numTags > 0 && (
     <nav class="blog-filters" aria-label="依標籤瀏覽文章">

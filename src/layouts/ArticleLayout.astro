@@ -4,6 +4,7 @@ import Layout from "./Layout.astro";
 import Breadcrumb, { type BreadcrumbItem } from "../components/Breadcrumb.astro";
 import Icon from "../components/Icon.astro";
 import PostNavigation, { type PostRef } from "../components/PostNavigation.astro";
+import GiscusComment from "../components/GiscusComment.astro";
 import TOC from "../components/toc/TOC.astro";
 
 interface Props {
@@ -18,6 +19,7 @@ interface Props {
   prevPost?: PostRef | null;
   nextPost?: PostRef | null;
   backLink: { href: string; label: string };
+  showComments?: boolean;
 }
 
 const {
@@ -32,6 +34,7 @@ const {
   prevPost,
   nextPost,
   backLink,
+  showComments = true,
 } = Astro.props;
 ---
 
@@ -82,6 +85,8 @@ const {
         <span>{backLink.label}</span>
       </a>
     </div>
+
+    {showComments && <GiscusComment />}
   </footer>
 </Layout>
 
@@ -102,8 +107,62 @@ const {
     }
   }
 
+  function setupCodeCopyButtons() {
+    const buttons = document.querySelectorAll<HTMLButtonElement>("[data-code-copy]");
+    for (const button of buttons) {
+      if (button.dataset.bound === "true") {
+        continue;
+      }
+      button.dataset.bound = "true";
+
+      let resetTimer: number | undefined;
+      button.addEventListener("click", async () => {
+        const frame = button.closest(".code-frame");
+        const codeEl = frame?.querySelector("pre code") ?? frame?.querySelector("pre");
+        const text = codeEl?.textContent ?? "";
+        if (!text) {
+          return;
+        }
+
+        const copyIcon = button.querySelector<HTMLElement>(".code-copy-icon");
+        const checkIcon = button.querySelector<HTMLElement>(".code-check-icon");
+        const labelEl = button.querySelector<HTMLElement>(".code-copy-label");
+
+        try {
+          await navigator.clipboard.writeText(text);
+          button.dataset.copied = "true";
+          copyIcon?.setAttribute("hidden", "");
+          checkIcon?.removeAttribute("hidden");
+          if (labelEl) {
+            labelEl.textContent = "已複製";
+          }
+
+          if (resetTimer !== undefined) {
+            window.clearTimeout(resetTimer);
+          }
+          resetTimer = window.setTimeout(() => {
+            delete button.dataset.copied;
+            copyIcon?.removeAttribute("hidden");
+            checkIcon?.setAttribute("hidden", "");
+            if (labelEl) {
+              labelEl.textContent = "複製";
+            }
+          }, 1800);
+        } catch {
+          if (labelEl) {
+            labelEl.textContent = "複製失敗";
+          }
+        }
+      });
+    }
+  }
+
   setupHeadingAnchors();
-  document.addEventListener("astro:page-load", setupHeadingAnchors);
+  setupCodeCopyButtons();
+  document.addEventListener("astro:page-load", () => {
+    setupHeadingAnchors();
+    setupCodeCopyButtons();
+  });
 </script>
 
 <style>
@@ -169,60 +228,62 @@ const {
     gap: 0.25rem;
   }
 
-  .category-badge-row,
-  .series-badge-row {
+  .post-header :global(.category-badge-row),
+  .post-header :global(.series-badge-row) {
     display: inline-flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: center;
     gap: var(--space-2xs);
   }
 
-  .category-badge {
+  .post-header :global(.category-badge),
+  .post-header :global(.sub-category-badge),
+  .post-header :global(.series-badge),
+  .post-header :global(.day-badge) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    padding: 0.125rem 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: transparent;
     font-size: var(--step-xs);
     font-weight: var(--font-weight-medium);
-    padding: 0.2em 0.6em;
-    background-color: var(--muted);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    color: var(--accent);
-    text-decoration: none;
-    transition: color var(--motion-duration-fast) var(--motion-ease);
+    line-height: 1.25;
+    white-space: nowrap;
+  }
 
-    &:hover {
-      color: var(--foreground);
+  .post-header :global(.category-badge) {
+    border-color: color-mix(in oklab, var(--primary) 45%, transparent);
+    color: var(--primary);
+    text-decoration: none;
+    background-image: none;
+    transition:
+      border-color var(--motion-duration) var(--motion-ease),
+      color var(--motion-duration-fast) var(--motion-ease);
+
+    &:hover,
+    &:focus-visible {
+      border-color: var(--accent);
+      color: var(--accent);
     }
   }
 
-  .sub-category-badge {
-    font-size: var(--step-xs);
+  .post-header :global(.sub-category-badge),
+  .post-header :global(.series-badge) {
     color: var(--muted-foreground);
-    background-color: color-mix(in oklab, var(--muted) 40%, transparent);
-    padding: 0.2em 0.6em;
-    border-radius: var(--radius-sm);
+    font-weight: var(--font-weight-normal);
   }
 
-  .series-badge {
-    font-size: var(--step-xs);
-    font-weight: var(--font-weight-medium);
-    background-color: var(--muted);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    color: var(--accent);
-    padding: 0.2em 0.6em;
-  }
-
-  .day-badge {
-    font-size: var(--step-xs);
-    font-family: var(--font-mono);
-    font-weight: var(--font-weight-bold);
-    padding: 0.2em 0.6em;
-    background-color: color-mix(in oklab, var(--primary) 15%, transparent);
-    border: 1px solid color-mix(in oklab, var(--primary) 30%, transparent);
-    border-radius: var(--radius-sm);
+  .post-header :global(.day-badge) {
+    border-color: color-mix(in oklab, var(--primary) 45%, transparent);
     color: var(--primary);
+    font-family: var(--font-mono);
   }
 
-  .post-tags {
+  .post-header :global(.post-tags) {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;

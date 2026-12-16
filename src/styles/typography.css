@@ -20,7 +20,7 @@
   --tracking-tight: 0;
   --leading-offset: 0.65rem;
   --line-height-tight: 1.15;
-  --prose-foreground: color-mix(in oklab, var(--foreground) 80%, transparent);
+  --prose-foreground: color-mix(in oklab, var(--foreground) 90%, transparent);
   --prose-marker: var(--primary);
   --measure: 44rem;
   --grid-gutter: 1.25rem;
@@ -187,7 +187,7 @@ a {
     inline-size: 100%;
     max-inline-size: 100%;
     padding: var(--space-s);
-    border-radius: 0;
+    border-radius: var(--radius-lg);
     background-color: var(--muted);
     border: 1px solid var(--border);
     overflow: auto;
@@ -203,6 +203,81 @@ a {
       padding: 0;
       border: none;
       color: inherit;
+    }
+  }
+
+  .code-frame {
+    inline-size: 100%;
+    max-inline-size: 100%;
+    margin-block: 0 1em;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background-color: var(--muted);
+
+    pre {
+      margin-block: 0;
+      border: 0;
+      border-radius: 0;
+    }
+  }
+
+  .code-frame-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-s);
+    padding: 0.375rem var(--space-s);
+    border-block-end: 1px solid var(--border);
+    background-color: color-mix(in oklab, var(--muted) 70%, var(--background));
+    color: var(--muted-foreground);
+    font-family: var(--font-mono);
+    font-size: var(--step-xs);
+  }
+
+  .code-frame-lang {
+    font-weight: var(--font-weight-medium);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    user-select: none;
+  }
+
+  .code-copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-block-size: var(--control-size-compact);
+    padding: 0.2rem 0.55rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: var(--step-xs);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.2;
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    transition:
+      border-color var(--motion-duration-fast) var(--motion-ease),
+      color var(--motion-duration-fast) var(--motion-ease),
+      background-color var(--motion-duration-fast) var(--motion-ease);
+
+    &:hover,
+    &[data-copied="true"] {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    svg {
+      inline-size: 0.875rem;
+      block-size: 0.875rem;
+      flex-shrink: 0;
+    }
+
+    [hidden] {
+      display: none;
     }
   }
 

@@ -53,7 +53,7 @@ const { Content, headings } = await render(plan.entry);
   nextPost={nextPlan}
   backLink={{ href: "/plans", label: "返回主題計劃" }}
 >
-  <div slot="header-top" class="series-badge-row">
+  <div slot="header-bottom" class="series-badge-row">
     <span class="series-badge">{plan.seriesTitle}</span>
     <span class="day-badge">Day {plan.dayNumber}</span>
   </div>

@@ -50,7 +50,7 @@ const { Content, headings } = await render(note.entry);
   nextPost={nextNote}
   backLink={{ href: "/notes", label: "返回筆記列表" }}
 >
-  <div slot="header-top" class="category-badge-row">
+  <div slot="header-bottom" class="category-badge-row">
     <a href={`/notes/tags/${note.category}`} class="category-badge">
       #{note.category}
     </a>

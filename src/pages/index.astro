@@ -58,14 +58,15 @@ const featuredPlans = Object.entries(SERIES_META).map(([key, meta]) => ({
     <div class="prose">
       <p>我是 Shin，在 2024 年 6 月轉職成為前端工程師，至今仍在工作崗位上努力不被 AI 淘汰 XD</p>
       <p>
-        有一點點設計背景，也在
+        有一點點設計背景，也在{" "}
         <a
           href="https://ithelp.ithome.com.tw/users/20169019/ironman/8482"
           target="_blank"
           rel="noopener noreferrer"
+          class="profile-inline-link"
         >
           2025 iT 邦幫忙鐵人賽
-        </a>
+        </a>{" "}
         寫過小型的全端專案，所以對跨領域溝通還算是有心得。
       </p>
       <p>
@@ -303,6 +304,21 @@ const featuredPlans = Object.entries(SERIES_META).map(([key, meta]) => ({
     color: var(--muted-foreground);
     line-height: 1.5;
     margin: 0;
+  }
+
+  .profile-inline-link {
+    color: var(--primary);
+    font-weight: var(--font-weight-medium);
+    text-decoration-line: underline;
+    text-decoration-color: currentcolor;
+    transition: none;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--primary);
+      text-decoration-line: underline;
+      text-decoration-color: currentcolor;
+    }
   }
 
   .profile-meta-grid {

@@ -43,30 +43,9 @@ a {
   text-decoration-skip-ink: none;
   text-underline-position: under;
   text-underline-offset: -0.06em;
-  background-image: linear-gradient(var(--underline-wipe), var(--underline-wipe));
-  background-repeat: no-repeat;
-  background-position: var(--underline-origin, 0) 100%;
-  background-size: 0% max(1px, 0.0625em);
   transition:
     color var(--motion-duration-fast) var(--motion-ease),
-    text-decoration-color var(--motion-duration) var(--motion-ease),
-    background-size var(--motion-duration) var(--motion-ease);
-
-  &:hover,
-  &:focus-visible {
-    background-size: 100% max(1px, 0.0625em);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  a {
-    background-image: none;
-
-    &:hover,
-    &:focus-visible {
-      text-decoration-color: currentcolor;
-    }
-  }
+    text-decoration-color var(--motion-duration) var(--motion-ease);
 }
 
 :is(prose-content, .prose) {
@@ -370,7 +349,6 @@ a {
 
   a {
     --underline: var(--muted-foreground);
-    --underline-wipe: currentcolor;
 
     color: var(--foreground);
     text-decoration-line: underline;
@@ -378,7 +356,6 @@ a {
     &:hover,
     &:focus-visible {
       color: var(--accent);
-      text-decoration-line: none;
       text-decoration-color: currentcolor;
     }
   }

@@ -59,7 +59,7 @@ a {
   text-wrap: pretty;
   overflow-wrap: break-word;
 
-  :where(p, ul, ol, blockquote, pre, table, figure, hr, details) {
+  :where(p, ul, ol, blockquote, pre, table, figure, hr, details, .expressive-code) {
     margin-block: 0 1em;
   }
 
@@ -162,11 +162,11 @@ a {
     color: var(--foreground);
   }
 
-  pre {
+  :not(.frame) > pre {
     inline-size: 100%;
     max-inline-size: 100%;
     padding: var(--space-s);
-    border-radius: var(--radius-lg);
+    border-radius: 0;
     background-color: var(--muted);
     border: 1px solid var(--border);
     overflow: auto;
@@ -185,78 +185,43 @@ a {
     }
   }
 
-  .code-frame {
-    inline-size: 100%;
-    max-inline-size: 100%;
-    margin-block: 0 1em;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    background-color: var(--muted);
+  .expressive-code {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 20rem;
 
     pre {
-      margin-block: 0;
-      border: 0;
-      border-radius: 0;
-    }
-  }
+      max-block-size: min(68vh, 1000px);
+      overflow-y: auto;
 
-  .code-frame-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-s);
-    padding: 0.375rem var(--space-s);
-    border-block-end: 1px solid var(--border);
-    background-color: color-mix(in oklab, var(--muted) 70%, var(--background));
-    color: var(--muted-foreground);
-    font-family: var(--font-mono);
-    font-size: var(--step-xs);
-  }
-
-  .code-frame-lang {
-    font-weight: var(--font-weight-medium);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    user-select: none;
-  }
-
-  .code-copy-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    min-block-size: var(--control-size-compact);
-    padding: 0.2rem 0.55rem;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    background-color: var(--background);
-    color: var(--foreground);
-    font-family: var(--font-sans);
-    font-size: var(--step-xs);
-    font-weight: var(--font-weight-medium);
-    line-height: 1.2;
-    cursor: pointer;
-    touch-action: manipulation;
-    user-select: none;
-    transition:
-      border-color var(--motion-duration-fast) var(--motion-ease),
-      color var(--motion-duration-fast) var(--motion-ease),
-      background-color var(--motion-duration-fast) var(--motion-ease);
-
-    &:hover,
-    &[data-copied="true"] {
-      border-color: var(--primary);
-      color: var(--primary);
+      &::-webkit-scrollbar-corner {
+        display: none;
+      }
     }
 
-    svg {
-      inline-size: 0.875rem;
-      block-size: 0.875rem;
-      flex-shrink: 0;
+    .tm-label .code::before {
+      font-family: var(--font-sans);
     }
 
-    [hidden] {
-      display: none;
+    .frame.is-terminal .header {
+      font-weight: var(--font-weight-normal);
+      letter-spacing: var(--tracking-tight);
+    }
+
+    .frame.has-title:not(.is-terminal) .header {
+      /* stylelint-disable-next-line custom-property-pattern -- Expressive Code token */
+      border-block-end: var(--ec-brdWd) solid var(--border);
+    }
+
+    .expand {
+      margin-block-end: 0.1em;
+    }
+
+    .ec-section summary {
+      list-style: none;
+    }
+
+    .collapsible-start summary {
+      margin-block: var(--space-3xs);
     }
   }
 

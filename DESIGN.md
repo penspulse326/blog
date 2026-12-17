@@ -166,9 +166,9 @@ Scholar SWE Codex is flat-by-default, utilizing tonal layering and delicate bord
 
 ### Code Blocks (Expressive Code)
 
-- **Container:** Rounded (`--radius-lg: 8px`), framed by `1px solid var(--border)`, background set to `--muted`.
-- **Header Bar:** Shows language badge (e.g. `TS`, `RUST`, `GO`), optional filename tab, and an interactive copy button with SVG feedback (`copy` icon swaps to green `check` mark).
-- **Line Numbers & Highlighting:** Muted line numbers aligned left; highlighted lines feature a soft tinted background wash and subtle left indicator bar.
+- **Container:** Square corners (`border-radius: 0`), framed by `1px solid var(--border)`, background set to `color-mix(in oklab, var(--muted) 25%, transparent)`.
+- **Header & Copy Button:** Optional filename tab / terminal titlebar when specified; copy button appears on block hover/focus-within in the top-right corner with built-in copied feedback.
+- **Line Numbers & Collapsible Sections:** Muted line numbers aligned left (disabled for shell/plain-text blocks) with `collapsible-auto` folding for long blocks via `satteri-expressive-code`.
 
 ### Callout Boxes (Directive Style)
 

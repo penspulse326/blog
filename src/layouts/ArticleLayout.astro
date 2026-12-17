@@ -107,62 +107,8 @@ const {
     }
   }
 
-  function setupCodeCopyButtons() {
-    const buttons = document.querySelectorAll<HTMLButtonElement>("[data-code-copy]");
-    for (const button of buttons) {
-      if (button.dataset.bound === "true") {
-        continue;
-      }
-      button.dataset.bound = "true";
-
-      let resetTimer: number | undefined;
-      button.addEventListener("click", async () => {
-        const frame = button.closest(".code-frame");
-        const codeEl = frame?.querySelector("pre code") ?? frame?.querySelector("pre");
-        const text = codeEl?.textContent ?? "";
-        if (!text) {
-          return;
-        }
-
-        const copyIcon = button.querySelector<HTMLElement>(".code-copy-icon");
-        const checkIcon = button.querySelector<HTMLElement>(".code-check-icon");
-        const labelEl = button.querySelector<HTMLElement>(".code-copy-label");
-
-        try {
-          await navigator.clipboard.writeText(text);
-          button.dataset.copied = "true";
-          copyIcon?.setAttribute("hidden", "");
-          checkIcon?.removeAttribute("hidden");
-          if (labelEl) {
-            labelEl.textContent = "已複製";
-          }
-
-          if (resetTimer !== undefined) {
-            window.clearTimeout(resetTimer);
-          }
-          resetTimer = window.setTimeout(() => {
-            delete button.dataset.copied;
-            copyIcon?.removeAttribute("hidden");
-            checkIcon?.setAttribute("hidden", "");
-            if (labelEl) {
-              labelEl.textContent = "複製";
-            }
-          }, 1800);
-        } catch {
-          if (labelEl) {
-            labelEl.textContent = "複製失敗";
-          }
-        }
-      });
-    }
-  }
-
   setupHeadingAnchors();
-  setupCodeCopyButtons();
-  document.addEventListener("astro:page-load", () => {
-    setupHeadingAnchors();
-    setupCodeCopyButtons();
-  });
+  document.addEventListener("astro:page-load", setupHeadingAnchors);
 </script>
 
 <style>

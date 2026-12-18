@@ -1,5 +1,5 @@
 ---
-import { FOOTER, NAV_LINKS, PROFILE } from "../site.config";
+import { FOOTER, PROFILE } from "../site.config";
 
 const currentYear = new Date().getFullYear();
 const yearDisplay =
@@ -20,17 +20,6 @@ const yearDisplay =
       ({FOOTER.inspiredBy.license}).
     </p>
     <div class="footer-links">
-      {NAV_LINKS.map((item, index) => (
-        <>
-          {index > 0 && <span class="footer-dot">·</span>}
-          <a href={item.href}>{item.label}</a>
-        </>
-      ))}
-      <span class="footer-dot">·</span>
-      <a href={PROFILE.github} target="_blank" rel="noopener noreferrer">
-        GitHub
-      </a>
-      <span class="footer-dot">·</span>
       <a href={`mailto:${PROFILE.email}`}>Email</a>
     </div>
   </div>
@@ -77,9 +66,5 @@ const yearDisplay =
         color: var(--foreground);
       }
     }
-  }
-
-  .footer-dot {
-    opacity: 0.4;
   }
 </style>

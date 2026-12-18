@@ -41,9 +41,11 @@ const elementProps = href
 
 <Tag data-taxonomy-chip data-tone={tone} class={className} {...elementProps} {...rest}>
   <span data-taxonomy-surface>
-    <span data-taxonomy-prefix aria-hidden="true">
-      {prefix}
-    </span>
+    {prefix && (
+      <span data-taxonomy-prefix aria-hidden="true">
+        {prefix}
+      </span>
+    )}
     <span>{label}</span>
     {count !== undefined && (
       <span data-taxonomy-count aria-hidden="true">
@@ -133,12 +135,6 @@ const elementProps = href
   [data-taxonomy-count] {
     margin-inline-start: 0.125rem;
     font-variant-numeric: tabular-nums;
-  }
-
-  @media (pointer: coarse), (pointer: none), (any-pointer: coarse) {
-    :is(a, button)[data-taxonomy-chip] [data-taxonomy-surface] {
-      min-block-size: var(--control-size-compact);
-    }
   }
 
   @media (prefers-reduced-motion: reduce) {

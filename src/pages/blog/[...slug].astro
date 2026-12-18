@@ -22,7 +22,7 @@ const nextPost = currentIndex < allPosts.length - 1 ? allPosts[currentIndex + 1]
 ---
 
 <ArticleLayout
-  title={`${post.title} — Pen's Pulse`}
+  title={post.title}
   description={post.description}
   currentPath="/blog"
   headings={headings}
@@ -32,7 +32,6 @@ const nextPost = currentIndex < allPosts.length - 1 ? allPosts[currentIndex + 1]
   readingTime={post.readingTime}
   prevPost={prevPost}
   nextPost={nextPost}
-  backLink={{ href: "/blog", label: "返回文章列表" }}
 >
   {post.tags.length > 0 && (
     <ul slot="header-bottom" class="post-tags" aria-label="文章標籤">

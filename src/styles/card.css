@@ -90,7 +90,6 @@
   line-height: 1.15;
   letter-spacing: -0.012em;
   overflow-wrap: break-word;
-  text-wrap: balance;
   transition-property: color, font-weight;
   transition-duration: var(--motion-duration);
   transition-timing-function: var(--motion-ease);
@@ -107,7 +106,6 @@
   font-size: var(--step-xs);
   line-height: 1.55;
   overflow-wrap: break-word;
-  text-wrap: pretty;
 }
 
 [data-slot="card-content"] {
@@ -211,6 +209,12 @@
 
   [data-slot="card-group"][data-columns="3"] {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (width < 40rem) {
+  [data-slot="card"]:not([data-selected], [data-padding="none"]) {
+    padding-inline: 0;
   }
 }
 

@@ -28,11 +28,6 @@
 
 body {
   font-family: var(--font-sans);
-  text-wrap: pretty;
-}
-
-:where(h1, h2, h3, h4, h5, h6) {
-  text-wrap: balance;
 }
 
 a {
@@ -56,7 +51,6 @@ a {
   font-size: var(--step-0);
   line-height: 1.75;
   color: var(--foreground);
-  text-wrap: pretty;
   overflow-wrap: break-word;
 
   :where(p, ul, ol, blockquote, pre, table, figure, hr, details, .expressive-code) {
@@ -85,7 +79,6 @@ a {
     font-weight: var(--font-weight-medium);
     line-height: calc(var(--leading-offset) + 1em);
     color: var(--foreground);
-    text-wrap: balance;
     scroll-margin-block-start: calc(var(--header-height, 3.5rem) + 1rem);
   }
 

@@ -160,30 +160,21 @@ export const SERIES_META: Record<
   string,
   {
     title: string;
+    badge?: string;
     description: string;
-    status: string;
-    role: string;
-    github?: string;
-    metrics?: string;
   }
 > = {
   "cozy-chat": {
     title: "Cozy Chat",
+    badge: "2025 iT 邦幫忙鐵人賽",
     description:
       "以 WooTalk 為靈感的即時一對一匿名聊天室。涵蓋 WebSocket、Express、MongoDB、Monorepo 與單元測試 30 天全端實作。",
-    status: "30 天挑戰完賽",
-    role: "全端開發 / 架構",
-    github: "https://github.com",
-    metrics: "30 篇技術連載 · Socket.IO · MongoDB · Monorepo",
   },
   "boozer-cannon": {
     title: "Boozer Cannon",
+    badge: "2026 iT 邦幫忙鐵人賽",
     description:
       "以調酒推薦與微醺社交為主題的現代 Web 專案。從需求探索、AI 輔助決策、資料庫 Transaction 到部署維運的 30 天實戰記錄。",
-    status: "30 天挑戰完賽",
-    role: "全端開發 / AI 工作流",
-    github: "https://github.com",
-    metrics: "30 篇技術連載 · 需求探索 · AI 輔助 · 部署上線",
   },
 };
 

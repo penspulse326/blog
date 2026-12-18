@@ -6,6 +6,7 @@ import Icon from "../components/Icon.astro";
 import PostNavigation, { type PostRef } from "../components/PostNavigation.astro";
 import GiscusComment from "../components/GiscusComment.astro";
 import TOC from "../components/toc/TOC.astro";
+import { SITE } from "../site.config";
 
 interface Props {
   title: string;
@@ -18,7 +19,6 @@ interface Props {
   readingTime?: string;
   prevPost?: PostRef | null;
   nextPost?: PostRef | null;
-  backLink: { href: string; label: string };
   showComments?: boolean;
 }
 
@@ -33,12 +33,11 @@ const {
   readingTime,
   prevPost,
   nextPost,
-  backLink,
   showComments = true,
 } = Astro.props;
 ---
 
-<Layout title={title} description={description} currentPath={currentPath}>
+<Layout title={`${title} — ${SITE.title}`} description={description} currentPath={currentPath}>
   <TOC slot="toc" headings={headings} />
 
   <Breadcrumb items={breadcrumbItems} />
@@ -78,13 +77,6 @@ const {
 
   <footer class="post-footer">
     <PostNavigation basePath={currentPath} prevPost={prevPost} nextPost={nextPost} />
-
-    <div class="footer-actions">
-      <a href={backLink.href} class="back-link">
-        <Icon name="arrow-left" size="0.875rem" />
-        <span>{backLink.label}</span>
-      </a>
-    </div>
 
     {showComments && <GiscusComment />}
   </footer>
@@ -127,7 +119,6 @@ const {
     line-height: var(--line-height-tight);
     letter-spacing: var(--tracking-tight);
     color: var(--foreground);
-    text-wrap: balance;
     margin: 0;
   }
 
@@ -237,6 +228,10 @@ const {
     padding: 0;
     margin: 0;
     list-style: none;
+
+    @media (pointer: coarse), (pointer: none), (any-pointer: coarse) {
+      row-gap: 0;
+    }
   }
 
   .article-body {
@@ -251,24 +246,5 @@ const {
     flex-direction: column;
     gap: var(--space-m);
     margin-block: var(--space-l) var(--space-xl);
-  }
-
-  .footer-actions {
-    display: flex;
-    justify-content: flex-end;
-  }
-
-  .back-link {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2xs);
-    font-size: var(--step-xs);
-    color: var(--muted-foreground);
-    text-decoration: none;
-    transition: color var(--motion-duration-fast) var(--motion-ease);
-
-    &:hover {
-      color: var(--foreground);
-    }
   }
 </style>

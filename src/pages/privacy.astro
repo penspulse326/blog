@@ -1,0 +1,149 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import PageHeader from "../components/PageHeader.astro";
+import { PROFILE, SITE } from "../site.config";
+
+const title = `隱私權政策 — ${SITE.title}`;
+const description = `${SITE.title} 隱私權政策與 Cookie、Google AdSense、Google Analytics、Microsoft Clarity 及站內留言資料使用說明。`;
+---
+
+<Layout title={title} description={description} currentPath="/privacy">
+  <Breadcrumb items={[{ label: "隱私權政策" }]} />
+
+  <PageHeader
+    title="隱私權政策"
+    description="說明本網站如何處理存取紀錄、Cookie、第三方分析與廣告服務。"
+  />
+
+  <article class="prose privacy-content">
+    <p class="privacy-updated">最後更新日期：2026 年 12 月 19 日</p>
+
+    <p>
+      歡迎造訪 <a href="/">{SITE.title}</a>（網址為 <a href={SITE.url}>{SITE.url}</a>
+      ，以下簡稱「本網站」）。為了保護您的個人資料並說明本網站所使用之分析、廣告與互動服務，特制定本隱私權政策（Privacy
+      Policy）。當您瀏覽或使用本網站時，即表示您已閱讀並瞭解本政策內容。
+    </p>
+
+    <h2>一、資料蒐集與 Cookie 使用</h2>
+    <p>
+      本網站為靜態技術部落格，不會主動要求訪客註冊會員或填寫個人身分資料。在您瀏覽網頁的過程中，系統與第三方服務可能會透過
+      Cookie、瀏覽器儲存空間或類似技術自動記錄非直接識別個人身分之存取資訊（例如瀏覽頁面、停留時間、來源網址、裝置與瀏覽器類型及約略地區）。
+    </p>
+    <p>
+      您可隨時透過瀏覽器設定限制、阻擋或刪除 Cookie；惟停用部分 Cookie
+      可能影響網站部分功能（如主題偏好記憶或留言登入狀態）的正常運作。
+    </p>
+
+    <h2>二、Google AdSense 廣告服務</h2>
+    <p>
+      本網站使用 Google AdSense 提供廣告服務。包括 Google 在內的第三方供應商會使用
+      Cookie，依據使用者先前造訪本網站或其他網站的紀錄來放送相關廣告。
+    </p>
+    <ul>
+      <li>
+        Google 使用廣告 Cookie 後，Google
+        及其合作夥伴便能根據使用者造訪本網站及／或網際網路上其他網站的紀錄，為使用者提供個人化廣告。
+      </li>
+      <li>
+        您可前往{" "}
+        <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">
+          Google 廣告設定
+        </a>{" "}
+        選擇停用個人化廣告，或前往{" "}
+        <a href="https://www.aboutads.info/" target="_blank" rel="noopener noreferrer">
+          aboutads.info
+        </a>{" "}
+        管理第三方供應商之個人化廣告 Cookie。
+      </li>
+    </ul>
+
+    <h2>三、Google Analytics 4 流量分析</h2>
+    <p>
+      本網站使用 Google Analytics
+      4（GA4）瞭解網站流量與文章閱讀狀況，以作為內容撰寫與架構調整的參考。Google Analytics 會透過
+      Cookie 與相關識別技術蒐集瀏覽頁數、互動事件、裝置資訊與約略位置等資料。
+    </p>
+    <ul>
+      <li>
+        關於 Google 如何處理來自合作夥伴網站的資料，請參閱{" "}
+        <a
+          href="https://policies.google.com/technologies/partner-sites"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Google 隱私權與條款
+        </a>
+        。
+      </li>
+      <li>
+        若您不希望資料被 Google Analytics 記錄，可安裝官方提供的{" "}
+        <a
+          href="https://tools.google.com/dlpage/gaoptout"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Google Analytics 不透露資訊瀏覽器外掛程式
+        </a>
+        。
+      </li>
+    </ul>
+
+    <h2>四、Microsoft Clarity 使用者行為分析</h2>
+    <p>
+      本網站與 Microsoft Clarity
+      合作，透過行為指標、點擊與捲動熱區圖（Heatmaps）以及匿名化工作階段重播（Session
+      Replay），瞭解訪客如何瀏覽與操作頁面，藉此改善版面與閱讀體驗。網站使用資料會透過第一方與第三方
+      Cookie 及其他追蹤技術蒐集，以統計內容熱度與網站活動。
+    </p>
+    <p>
+      想進一步瞭解 Microsoft 如何蒐集及使用相關資料，請參閱{" "}
+      <a
+        href="https://privacy.microsoft.com/privacystatement"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Microsoft 隱私權聲明
+      </a>
+      。
+    </p>
+
+    <h2>五、留言系統與外部連結</h2>
+    <p>
+      本網站文章頁面之留言功能採用{" "}
+      <a href="https://giscus.app/" target="_blank" rel="noopener noreferrer">
+        Giscus
+      </a>
+      （串接 GitHub Discussions）。若您選擇登入 GitHub 帳號發表留言，您公開顯示的 GitHub
+      帳號名稱與留言內容將依{" "}
+      <a
+        href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        GitHub 隱私權聲明
+      </a>{" "}
+      處理。
+    </p>
+    <p>
+      本網站文章中亦可能包含連往外部網站的超連結，該等外部網站之隱私權作法不適用本政策，請另行參閱各網站之隱私權條款。
+    </p>
+
+    <h2>六、政策修訂與聯絡方式</h2>
+    <p>
+      本網站得因應服務異動或法規需求不定期更新本隱私權政策，修訂後之內容將直接公布於此頁面。若您對本隱私權政策或資料使用有任何疑問，歡迎透過電子郵件與站長聯繫：{" "}
+      <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>。
+    </p>
+  </article>
+</Layout>
+
+<style>
+  .privacy-content {
+    margin-block-end: var(--space-l);
+  }
+
+  .privacy-updated {
+    color: var(--muted-foreground);
+    font-size: var(--step-sm);
+  }
+</style>

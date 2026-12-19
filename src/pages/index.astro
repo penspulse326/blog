@@ -92,33 +92,25 @@ const featuredPlans = Object.entries(SERIES_META).map(([key, meta]) => ({
     <div class="profile-meta-grid" aria-label="聯絡方式與使用技術">
       <footer class="meta-block profile-footer">
         <h2 class="meta-heading">聯絡方式</h2>
-        <span class="email-link">
-          <Icon name="mail" size={16} />
-          <button
-            type="button"
-            id="copy-email-btn"
-            class="copy-email-button"
-            data-copy={PROFILE.email}
-            title="複製信箱地址"
-          >
-            <span id="copy-email-text">{PROFILE.email}</span>
-          </button>
-        </span>
-        <ul class="profile-social-links">
+        <ul class="contact-list">
           <li>
-            <a
-              href={PROFILE.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="profile-icon-btn"
-              aria-label="GitHub"
+            <button
+              type="button"
+              id="copy-email-btn"
+              class="contact-link"
+              data-copy={PROFILE.email}
+              title="複製信箱地址"
             >
-              <Icon name="github" size={16} />
-            </a>
+              <Icon name="mail" size={16} />
+              <span id="copy-email-text" aria-live="polite">
+                {PROFILE.email}
+              </span>
+            </button>
           </li>
           <li>
-            <a href="/blog" class="profile-icon-btn" aria-label="文章列表">
-              <Icon name="rss" size={16} />
+            <a href={PROFILE.github} target="_blank" rel="noopener noreferrer" class="contact-link">
+              <Icon name="github" size={16} />
+              <span>GitHub</span>
             </a>
           </li>
         </ul>
@@ -211,7 +203,10 @@ const featuredPlans = Object.entries(SERIES_META).map(([key, meta]) => ({
         copyEmailBtn.dataset.bound = "true";
         let resetTimer: number | undefined;
         copyEmailBtn.addEventListener("click", async () => {
-          const email = copyEmailBtn.getAttribute("data-copy") || "penspulse@gmail.com";
+          const email = copyEmailBtn.getAttribute("data-copy") ?? "";
+          if (!email) {
+            return;
+          }
           try {
             await navigator.clipboard.writeText(email);
             copyEmailText.textContent = "已複製信箱！";
@@ -390,68 +385,48 @@ const featuredPlans = Object.entries(SERIES_META).map(([key, meta]) => ({
     align-items: flex-start;
   }
 
-  .email-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: var(--step-xs);
-    color: var(--muted-foreground);
-    font-family: var(--font-mono);
-  }
-
-  .copy-email-button {
-    display: inline-flex;
-    align-items: center;
-    min-block-size: var(--control-size-compact);
-    font: inherit;
-    color: inherit;
-    background: transparent;
-    border: none;
-    padding: 0;
-    cursor: pointer;
-    touch-action: manipulation;
-    text-decoration: underline;
-    text-decoration-color: color-mix(in oklab, var(--muted-foreground) 40%, transparent);
-    transition: color var(--motion-duration-fast) var(--motion-ease);
-
-    @media (hover: hover) and (pointer: fine) {
-      &:hover {
-        color: var(--primary);
-        text-decoration-color: var(--primary);
-      }
-    }
-  }
-
-  .profile-social-links {
+  .contact-list {
     display: flex;
-    align-items: center;
-    gap: 0.625rem;
+    flex-direction: column;
+    gap: 0.25rem;
     list-style: none;
     padding: 0;
     margin: 0;
+
+    @media (pointer: coarse), (pointer: none), (any-pointer: coarse) {
+      gap: 0;
+    }
   }
 
-  .profile-icon-btn {
+  .contact-link {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    inline-size: var(--control-size-compact);
-    block-size: var(--control-size-compact);
+    gap: 0.5rem;
+    min-block-size: var(--control-size-compact);
+    padding: 0;
+    border: 0;
     border-radius: var(--radius-sm);
+    background: transparent;
     color: var(--muted-foreground);
+    font-family: var(--font-mono);
+    font-size: var(--step-xs);
     text-decoration: none;
-    border: 1px solid var(--border);
+    cursor: pointer;
     touch-action: manipulation;
-    transition:
-      color var(--motion-duration-fast) var(--motion-ease),
-      border-color var(--motion-duration-fast) var(--motion-ease),
-      background-color var(--motion-duration-fast) var(--motion-ease);
+    transition: color var(--motion-duration-fast) var(--motion-ease);
+
+    :global(svg) {
+      flex-shrink: 0;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--ring);
+      outline-offset: 2px;
+    }
 
     @media (hover: hover) and (pointer: fine) {
       &:hover {
         color: var(--primary);
-        border-color: color-mix(in oklab, var(--primary) 40%, var(--border));
-        background-color: color-mix(in oklab, var(--primary) 8%, transparent);
       }
     }
   }

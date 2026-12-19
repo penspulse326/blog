@@ -20,7 +20,11 @@ const yearDisplay =
       ({FOOTER.inspiredBy.license}).
     </p>
     <div class="footer-links">
-      <a href={`mailto:${PROFILE.email}`}>Email</a>
+      <a href="/rss.xml">RSS</a>
+      <span class="footer-dot" aria-hidden="true">
+        ·
+      </span>
+      <a href={`mailto:${PROFILE.email}`}>Contact me</a>
     </div>
   </div>
 </footer>
@@ -66,5 +70,9 @@ const yearDisplay =
         color: var(--foreground);
       }
     }
+  }
+
+  .footer-dot {
+    opacity: 0.4;
   }
 </style>

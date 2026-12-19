@@ -16,7 +16,7 @@ export const PROFILE = {
   tagline: "前端工程師 · 六角學院約聘專題教練",
   email: "penspulse@gmail.com",
   github: "https://github.com/penspulse326",
-  experiences: ["前端工程師", "六角學院 - 專題教練"],
+  experiences: ["軟體工程師", "六角學院 - 專題教練"],
   techStack: [
     "JavaScript",
     "TypeScript",

@@ -13,10 +13,10 @@ export const SITE = {
 
 export const PROFILE = {
   name: "Shin",
-  tagline: "前端工程師 · 六角學院約聘專題教練",
+  tagline: "Software Engineer",
   email: "penspulse@gmail.com",
   github: "https://github.com/penspulse326",
-  experiences: ["軟體工程師", "六角學院 - 專題教練"],
+  experiences: ["軟體工程師", "六角學院 專題教練", "WebConf Taiwan 2025/2026 網站開發"],
   techStack: [
     "JavaScript",
     "TypeScript",

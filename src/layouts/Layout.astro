@@ -4,7 +4,7 @@ import { ClientRouter } from "astro:transitions";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import SearchModal from "../components/SearchModal.astro";
-import { ANALYTICS, SITE } from "../site.config";
+import { ADSENSE, ANALYTICS, SITE } from "../site.config";
 
 interface Props {
   title?: string;
@@ -25,6 +25,7 @@ const canonicalUrl = new URL(normalizedPath, baseUrl).href;
 const ogImageUrl = new URL("/avatar.png", baseUrl).href;
 const gaMeasurementId = import.meta.env.PROD ? ANALYTICS.gaMeasurementId : "";
 const clarityProjectId = import.meta.env.PROD ? ANALYTICS.clarityProjectId : "";
+const adsenseClientId = import.meta.env.PROD ? ADSENSE.clientId : "";
 ---
 
 <!doctype html>
@@ -107,6 +108,14 @@ const clarityProjectId = import.meta.env.PROD ? ANALYTICS.clarityProjectId : "";
         })(window, document, "clarity", "script", clarityId);
       }
     </script>}
+    {adsenseClientId && (
+      <script
+        is:inline
+        async
+        src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClientId}`}
+        crossorigin="anonymous"
+      />
+    )}
     <script is:inline data-astro-rerun>
       (function () {
         const storedTheme = localStorage?.getItem("theme");

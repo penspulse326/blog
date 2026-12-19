@@ -75,3 +75,7 @@ export const ANALYTICS = {
   gaMeasurementId: import.meta.env.PUBLIC_GA_ID || "G-35Y61P3HMP",
   clarityProjectId: import.meta.env.PUBLIC_CLARITY_ID || "zvazrkkjqq",
 } as const;
+
+export const ADSENSE = {
+  clientId: import.meta.env.PUBLIC_ADSENSE_CLIENT_ID || "ca-pub-7839897107973641",
+} as const;

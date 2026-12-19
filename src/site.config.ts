@@ -8,7 +8,7 @@ export const SITE = {
   homeTitle: "Pen's Pulse — 技術筆記與開發心得",
   description: "分享技術研究筆記、程式挑戰計畫與開發心得，記錄前端開發與技術學習的點點滴滴",
   lang: "zh-Hant",
-  url: "https://dev.penspulse.com",
+  url: "https://penspulse.com",
 } as const;
 
 export const PROFILE = {
@@ -69,4 +69,9 @@ export const FOOTER = {
     author: "My (Chiffon) Nguyen",
     license: "Apache-2.0",
   },
+} as const;
+
+export const ANALYTICS = {
+  gaMeasurementId: import.meta.env.PUBLIC_GA_ID || "G-35Y61P3HMP",
+  clarityProjectId: import.meta.env.PUBLIC_CLARITY_ID || "zvazrkkjqq",
 } as const;

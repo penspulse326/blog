@@ -4,21 +4,23 @@ import Breadcrumb from "../components/Breadcrumb.astro";
 import PageHeader from "../components/PageHeader.astro";
 import TaxonomyChip from "../components/TaxonomyChip.astro";
 import NoteCard from "../components/NoteCard.astro";
-import { getAllNotes, getSortedNoteCategories } from "../lib/content";
+import { getAllNotes, getSortedNoteCategories, PREFERRED_NOTE_CATEGORIES } from "../lib/content";
 import { SECTIONS, SITE } from "../site.config";
 
 const allNotes = await getAllNotes();
 const sortedCategories = getSortedNoteCategories(allNotes);
 
-// Pick the 10 most recent notes sorted by date descending
-const recentNotes = [...allNotes]
-  .sort((a, b) => {
-    const timeA = a.date ? a.date.getTime() : 0;
-    const timeB = b.date ? b.date.getTime() : 0;
-    if (timeA !== timeB) return timeB - timeA;
-    return a.title.localeCompare(b.title);
-  })
-  .slice(0, 10);
+const orderedNotes = [...allNotes].sort((a, b) => {
+  if (a.category !== b.category) {
+    const indexA = PREFERRED_NOTE_CATEGORIES.indexOf(a.category);
+    const indexB = PREFERRED_NOTE_CATEGORIES.indexOf(b.category);
+    if (indexA !== -1 && indexB !== -1) return indexA - indexB;
+    if (indexA !== -1) return -1;
+    if (indexB !== -1) return 1;
+    return a.category.localeCompare(b.category);
+  }
+  return 0;
+});
 ---
 
 <Layout
@@ -31,16 +33,25 @@ const recentNotes = [...allNotes]
   <PageHeader title={SECTIONS.notes.title} description={SECTIONS.notes.description} />
 
   {sortedCategories.length > 0 && (
-    <nav class="notes-filters" aria-label="依主題瀏覽筆記">
+    <nav class="notes-filters" aria-label="依主題篩選筆記">
       <div class="filter-group">
-        <h2 class="filter-heading">依主題瀏覽</h2>
-        <div class="filter-chips">
+        <h2 class="filter-heading">依主題篩選</h2>
+        <div class="filter-chips" data-note-filters>
+          <TaxonomyChip
+            label="全部"
+            prefix=""
+            count={orderedNotes.length}
+            countNoun="篇"
+            data-topic=""
+            aria-pressed="true"
+          />
           {sortedCategories.map(({ category, count }) => (
             <TaxonomyChip
-              href={`/notes/tags/${category}`}
               label={category}
               count={count}
               countNoun="篇"
+              data-topic={category}
+              aria-pressed="false"
             />
           ))}
         </div>
@@ -49,15 +60,19 @@ const recentNotes = [...allNotes]
   )}
 
   <div class="notes-index">
-    <section class="recent-notes">
+    <section class="all-notes">
       <div class="section-title-row">
-        <h2 class="section-title">最新筆記</h2>
-        <span class="note-count">共 {allNotes.length} 篇中的最近 10 篇</span>
+        <h2 class="section-title" data-notes-heading>
+          全部筆記
+        </h2>
+        <span class="note-count" data-notes-count aria-live="polite">
+          {orderedNotes.length} 篇
+        </span>
       </div>
 
-      <ul class="note-list">
-        {recentNotes.map((note) => (
-          <li>
+      <ul class="note-list" data-notes-list>
+        {orderedNotes.map((note) => (
+          <li data-note-item data-topic={note.category}>
             <NoteCard note={note} />
           </li>
         ))}
@@ -66,11 +81,89 @@ const recentNotes = [...allNotes]
   </div>
 </Layout>
 
+<script>
+  function setupNotesFilter() {
+    const filterContainer = document.querySelector<HTMLElement>("[data-note-filters]");
+    const listContainer = document.querySelector<HTMLElement>("[data-notes-list]");
+    const headingEl = document.querySelector<HTMLElement>("[data-notes-heading]");
+    const countEl = document.querySelector<HTMLElement>("[data-notes-count]");
+    if (!filterContainer || !listContainer || filterContainer.dataset.bound === "true") {
+      return;
+    }
+    filterContainer.dataset.bound = "true";
+
+    const chips = Array.from(
+      filterContainer.querySelectorAll<HTMLButtonElement>("[data-taxonomy-chip]"),
+    );
+    const items = Array.from(listContainer.querySelectorAll<HTMLLIElement>("[data-note-item]"));
+    const validTopics = new Set(
+      chips.map((chip) => chip.dataset.topic ?? "").filter((topic) => topic.length > 0),
+    );
+
+    function applyTopic(rawTopic: string, updateHistory: boolean) {
+      const activeTopic = validTopics.has(rawTopic) ? rawTopic : "";
+      let visibleCount = 0;
+
+      for (const item of items) {
+        const matches = !activeTopic || item.dataset.topic === activeTopic;
+        item.hidden = !matches;
+        if (matches) {
+          visibleCount++;
+        }
+      }
+
+      for (const chip of chips) {
+        const isSelected = (chip.dataset.topic ?? "") === activeTopic;
+        chip.setAttribute("aria-pressed", isSelected ? "true" : "false");
+      }
+
+      if (headingEl) {
+        headingEl.textContent = activeTopic || "全部筆記";
+      }
+      if (countEl) {
+        countEl.textContent = `${visibleCount} 篇`;
+      }
+
+      if (updateHistory) {
+        const url = new URL(window.location.href);
+        if (activeTopic) {
+          url.searchParams.set("topic", activeTopic);
+        } else {
+          url.searchParams.delete("topic");
+        }
+        window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+      }
+    }
+
+    filterContainer.addEventListener("click", (event) => {
+      const target = (event.target as Element | null)?.closest<HTMLButtonElement>(
+        "[data-taxonomy-chip]",
+      );
+      if (!target) {
+        return;
+      }
+      const clickedTopic = target.dataset.topic ?? "";
+      const currentSelected =
+        chips.find((chip) => chip.getAttribute("aria-pressed") === "true")?.dataset.topic ?? "";
+      const nextTopic = clickedTopic && clickedTopic === currentSelected ? "" : clickedTopic;
+      applyTopic(nextTopic, true);
+    });
+
+    const initialTopic = new URLSearchParams(window.location.search).get("topic") ?? "";
+    if (initialTopic) {
+      applyTopic(initialTopic, false);
+    }
+  }
+
+  setupNotesFilter();
+  document.addEventListener("astro:page-load", setupNotesFilter);
+</script>
+
 <style>
   .notes-filters,
   .filter-group,
   .notes-index,
-  .recent-notes,
+  .all-notes,
   .note-list {
     display: flex;
     flex-direction: column;
@@ -105,15 +198,14 @@ const recentNotes = [...allNotes]
     gap: var(--space-xl);
   }
 
-  .recent-notes {
+  .all-notes {
     gap: var(--space-s);
   }
 
   .section-title-row {
     display: flex;
     align-items: baseline;
-    justify-content: space-between;
-    gap: var(--space-s);
+    gap: var(--space-xs);
   }
 
   .section-title {

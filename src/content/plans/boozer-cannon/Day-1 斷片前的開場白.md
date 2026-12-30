@@ -1,3 +1,8 @@
+---
+description: "去年的鐵人賽結束後，隨即迎來許多科技動盪，不管是大家口耳相傳的 SDD、龍蝦，還是 GPT Image-2、Meta AI，自從 GPT 問世以來，每天都有新聞已是常態。"
+date: 2026-09-15 00:00:00
+---
+
 ![gh](https://raw.githubusercontent.com/penspulse326/penspulse326.github.io/images/1789420338000zp11sx.webp)
 
 去年的鐵人賽結束後，隨即迎來許多科技動盪，不管是大家口耳相傳的 SDD、龍蝦，還是 GPT Image-2、Meta AI，自從 GPT 問世以來，每天都有新聞已是常態。

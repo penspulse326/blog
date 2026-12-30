@@ -1,3 +1,8 @@
+---
+description: "接下來只剩聊天功能了！這部分的功能相對單純，但讀訊息的流程會稍微複雜一點。 發送訊息 我將發送訊息設計成兩段邏輯： 1. createChatMessage：對應 model 的 chatMessageModel.createChatMessage 2. sendChatMessage：呼叫 ..."
+date: 2025-09-16 00:00:00
+---
+
 ![gh](https://raw.githubusercontent.com/penspulse326/blog/images/17579245990002be3bb.png)
 
 接下來只剩聊天功能了！這部分的功能相對單純，但讀訊息的流程會稍微複雜一點。

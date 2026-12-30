@@ -1,3 +1,8 @@
+---
+description: "接下來要實作聊天功能的元件！切版部分就不會提太多細節，會以元件的設計思路為主～ 佈局分析 回想一下 WooTalk 的聊天功能，內容大概由 3 個元件組成："
+date: 2025-09-12 00:00:00
+---
+
 ![gh](https://raw.githubusercontent.com/penspulse326/blog/images/1757647396000qrdxuy.png)
 
 接下來要實作聊天功能的元件！切版部分就不會提太多細節，會以元件的設計思路為主～

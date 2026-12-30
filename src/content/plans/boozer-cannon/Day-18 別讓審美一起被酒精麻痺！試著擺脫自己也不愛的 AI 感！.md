@@ -1,3 +1,8 @@
+---
+description: "在延伸出其他頁面之前，還是有必要重新檢視目前頁面的設計狀況，這裡我想用另外一個 skill 來檢查看看。 大家來找碴 在開始動用 skill 之力前，先嘗試幾個我覺得能馬上改善的，也是我看了不少 AI 簡報或 Vibe Coding 後發現的共通點 XD"
+date: 2026-10-02 00:00:00
+---
+
 ![gh](https://raw.githubusercontent.com/penspulse326/penspulse326.github.io/images/1790893577000t8yihy.webp)
 
 在延伸出其他頁面之前，還是有必要重新檢視目前頁面的設計狀況，這裡我想用另外一個 skill 來檢查看看。

@@ -1,3 +1,8 @@
+---
+description: "這個專案我想把前後端都放在同個 repo，原因是： 1. 共用 TypeScript 型別 2. 共用依賴套件 3. 共用工具函式 4. 專案設定一致性 5. 不要讓自己的 GitHub 一直洗 repo 數量（？）"
+date: 2025-09-10 00:00:00
+---
+
 ![gh](https://raw.githubusercontent.com/penspulse326/blog/images/1757490531000yoqf26.png)
 
 這個專案我想把前後端都放在同個 repo，原因是：

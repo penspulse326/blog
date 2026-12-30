@@ -49,6 +49,9 @@ const { Content, headings } = await render(plan.entry);
     { label: plan.seriesTitle, href: "/plans" },
     { label: `Day ${plan.dayNumber}` },
   ]}
+  dateString={plan.dateString}
+  date={plan.date}
+  readingTime={plan.readingTime}
   prevPost={prevPlan}
   nextPost={nextPlan}
 >

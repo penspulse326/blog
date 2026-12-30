@@ -1,3 +1,8 @@
+---
+description: "主要的酒譜查詢功能差不多做完，以 MVP 來說算是告個段落，但我還是想要多點互動性，所以要對個人頁面做點加強！ 個人資料"
+date: 2026-10-06 00:00:00
+---
+
 ![gh](https://raw.githubusercontent.com/penspulse326/penspulse326.github.io/images/1791239388000l4i0ni.webp)
 
 主要的酒譜查詢功能差不多做完，以 MVP 來說算是告個段落，但我還是想要多點互動性，所以要對個人頁面做點加強！

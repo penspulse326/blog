@@ -1,3 +1,8 @@
+---
+description: "只剩 Google 登入註冊的功能了！不過要先到 GCP 設定 OAuth 才能進行下去。 現在 AI 可以直接列出這些設定步驟，以往這些繁瑣複雜的雲端服務，操作起來再也不會這麼頭痛啦！"
+date: 2026-09-28 00:00:00
+---
+
 ![gh](https://raw.githubusercontent.com/penspulse326/penspulse326.github.io/images/1790560219000478ob1.webp)
 
 只剩 Google 登入註冊的功能了！不過要先到 GCP 設定 OAuth 才能進行下去。

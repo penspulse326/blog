@@ -1,3 +1,8 @@
+---
+description: "昨天我們已經了解 Socket.IO 的基本事件流程，今天要運用 Socket.IO 的房間機制，實作一對一聊天配對的功能！完整範例：連結"
+date: 2025-09-06 00:00:00
+---
+
 ![gh](https://raw.githubusercontent.com/penspulse326/blog/images/1757164512000zqagql.png)
 
 昨天我們已經了解 Socket.IO 的基本事件流程，今天要運用 Socket.IO 的房間機制，實作一對一聊天配對的功能！完整範例：[連結](https://stackblitz.com/edit/stackblitz-starters-na3vanlj?file=index.js)

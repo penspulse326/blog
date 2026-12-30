@@ -1,3 +1,8 @@
+---
+description: "做完 service 的測試後，接下來要對 model 與 socket 這些同樣重要的業務邏輯做測試，雖然測試的寫法很固定，但當中也會有和 service 不一樣的地方唷！"
+date: 2025-09-21 00:00:00
+---
+
 ![gh](https://raw.githubusercontent.com/penspulse326/blog/images/1758443691000cme5c3.png)
 
 做完 service 的測試後，接下來要對 model 與 socket 這些同樣重要的業務邏輯做測試，雖然測試的寫法很固定，但當中也會有和 service 不一樣的地方唷！

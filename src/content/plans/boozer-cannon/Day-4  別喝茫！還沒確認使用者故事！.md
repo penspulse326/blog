@@ -1,3 +1,8 @@
+---
+description: "AI 已經迭代了幾次 Canvas，我也持續透過反問來釐清我想要的方向，現在讓 AI 整理出使用者故事吧！ （應該沒人想一個字一個字打吧？！）"
+date: 2026-09-18 00:00:00
+---
+
 ![gh](https://raw.githubusercontent.com/penspulse326/penspulse326.github.io/images/1789683343000mvdz0t.webp)
 
 AI 已經迭代了幾次 Canvas，我也持續透過反問來釐清我想要的方向，現在讓 AI 整理出使用者故事吧！

@@ -1,3 +1,8 @@
+---
+description: "不論有沒有切出 model 或 repository 等 pattern，後端 CRUD 的寫法大多比較固定，頂多差在部分複雜查詢、演算法等，前端就比較奔放一點 (?)。"
+date: 2026-09-27 00:00:00
+---
+
 ![gh](https://raw.githubusercontent.com/penspulse326/penspulse326.github.io/images/1790490424000txyr6m.webp)
 
 不論有沒有切出 model 或 repository 等 pattern，後端 CRUD 的寫法大多比較固定，頂多差在部分複雜查詢、演算法等，前端就比較奔放一點 (?)。

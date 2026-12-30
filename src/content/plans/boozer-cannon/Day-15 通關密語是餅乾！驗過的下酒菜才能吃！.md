@@ -1,3 +1,8 @@
+---
+description: "有了基本的 Google 登入功能，還要加入一些機制，整個會員功能才算完整！ Cookie 以前在學校時可能會接收到「cookie 不安全，用 localStorage」的觀念，因為當時的瀏覽器還沒有普及 SameSite 的規範，所以很容易發生 CSRF 攻擊："
+date: 2026-09-29 00:00:00
+---
+
 ![gh](https://raw.githubusercontent.com/penspulse326/penspulse326.github.io/images/17906836860000yxlyc.webp)
 
 有了基本的 Google 登入功能，還要加入一些機制，整個會員功能才算完整！

@@ -1,3 +1,8 @@
+---
+description: "雖然 Agent 表示任務完成，姑且是建好了： 但是男人的嘴都沒人要信了，你敢 100% 相信 AI 嗎 XD 所以我想針對兩點檢查："
+date: 2026-09-22 00:00:00
+---
+
 ![gh](https://raw.githubusercontent.com/penspulse326/penspulse326.github.io/images/1790028568000tfhpn9.webp)
 
 雖然 Agent 表示任務完成，姑且是建好了：

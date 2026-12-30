@@ -1,3 +1,8 @@
+---
+description: "相信 AI 用久之後，大家也會對每次回復的起手式感到厭煩吧？ 完美！ 你說得對！ 抱歉，這是我的疏失！ 這是一個很好的問題！"
+date: 2026-10-01 00:00:00
+---
+
 ![gh](https://raw.githubusercontent.com/penspulse326/penspulse326.github.io/images/1790806921000wefevz.webp)
 
 相信 AI 用久之後，大家也會對每次回復的起手式感到厭煩吧？

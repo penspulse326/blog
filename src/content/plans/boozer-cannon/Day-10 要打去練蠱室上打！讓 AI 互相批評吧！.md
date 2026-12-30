@@ -1,3 +1,8 @@
+---
+description: "拆好的 component 數量不多，但要一支一支檢查還是稍嫌麻煩，而且沒人想看一堆不經思考就寫出來的 code 吧！ 這時候就可以使用 AI 互搏術，重開一個對話再檢查一次 UI 架構，如果可以換模型的話就更好了，讓不同廠商的 AI 互相指責、血流成河（？）。"
+date: 2026-09-24 00:00:00
+---
+
 ![gh](https://raw.githubusercontent.com/penspulse326/penspulse326.github.io/images/1790201287000o2qi2p.webp)
 
 拆好的 component 數量不多，但要一支一支檢查還是稍嫌麻煩，而且沒人想看一堆不經思考就寫出來的 code 吧！

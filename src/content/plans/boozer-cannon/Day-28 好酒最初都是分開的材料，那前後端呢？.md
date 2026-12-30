@@ -1,3 +1,8 @@
+---
+description: "怎麼把各自風味的材料巧妙地混合在一杯酒裡，仰賴調酒師的功力。 前後端能否順利整合，看的就不只是技術與架構能力，更多的是等價交換，想要哪裡好，那就要付出更多的成本，或是犧牲其他部分。"
+date: 2026-10-12 00:00:00
+---
+
 ![gh](https://raw.githubusercontent.com/penspulse326/penspulse326.github.io/images/1791757491000jswrpj.webp)
 
 怎麼把各自風味的材料巧妙地混合在一杯酒裡，仰賴調酒師的功力。

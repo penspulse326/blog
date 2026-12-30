@@ -1,3 +1,8 @@
+---
+description: "說了這麼多，已經忍不住要開始動手做做看了吧！接下來後端都會使用 Express 進行示範，可搭配 Stackblitz 的範例服用：連結。"
+date: 2025-09-04 00:00:00
+---
+
 ![gh](https://raw.githubusercontent.com/penspulse326/blog/images/1756925016000ref0ss.png)
 
 說了這麼多，已經忍不住要開始動手做做看了吧！接下來後端都會使用 Express 進行示範，可搭配 Stackblitz 的範例服用：[連結](https://stackblitz.com/edit/stackblitz-starters-rysrqwoi?file=index.js)。

@@ -1,3 +1,8 @@
+---
+description: "在進到本機環境實作之前，也別忘記把先前在對話中弄好的材料下載下來，包含： 1. 使用者故事 2. DBML 3. HTML"
+date: 2026-09-21 00:00:00
+---
+
 ![gh](https://raw.githubusercontent.com/penspulse326/penspulse326.github.io/images/1789924750000xpmuon.webp)
 
 在進到本機環境實作之前，也別忘記把先前在對話中弄好的材料下載下來，包含：

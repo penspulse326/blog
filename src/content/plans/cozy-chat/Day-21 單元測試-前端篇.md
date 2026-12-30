@@ -1,3 +1,8 @@
+---
+description: "前端的單元測試大多是透過 props 和內部狀態的變化來測試不同狀況的元件，不過事前準備稍微多一點！ 環境設定 Next 對於 Vitest 的設定說明 有點簡略，至少我照著做是失敗的 XD 不確定是不是 pnpm 的問題，我在製作測試的範例時會一直提示 toBeInTheDocument 這..."
+date: 2025-09-22 00:00:00
+---
+
 ![gh](https://raw.githubusercontent.com/penspulse326/blog/images/17584995960003lwcw9.png)
 
 前端的單元測試大多是透過 `props` 和內部狀態的變化來測試不同狀況的元件，不過事前準備稍微多一點！

@@ -1,3 +1,8 @@
+---
+description: "基本的配對邏輯在先前已經有 Stackblitz 的範例 了，來先試著搬過來！範例中的命名會取得比較簡短好懂，但接下來會有比較多交互行為，命名就不能太隨意，所以重構的過程中也會一併調整。"
+date: 2025-09-13 00:00:00
+---
+
 ![gh](https://raw.githubusercontent.com/penspulse326/blog/images/17577740130000kk4z6.png)
 
 基本的配對邏輯在先前已經有 [Stackblitz 的範例](https://stackblitz.com/edit/stackblitz-starters-na3vanlj?file=index.js)

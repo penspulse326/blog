@@ -1,3 +1,8 @@
+---
+description: "有了使用者故事、前端介面和 DBML 這些材料，差不多可以實驗看看可行性了。 實作前還需要一點小魔法，讓 Agent 產出更穩定，就是「給予它基本的約束」，最簡單的方式就是 skill。不過 AI 現在的強度越來越高，我個人覺得不一定要裝太多 skill，可以先嘗試把自己的開發觀念提取成 sk..."
+date: 2026-09-20 00:00:00
+---
+
 ![gh](https://raw.githubusercontent.com/penspulse326/penspulse326.github.io/images/1789868765000t8ka0c.webp)
 
 有了使用者故事、前端介面和 DBML 這些材料，差不多可以實驗看看可行性了。

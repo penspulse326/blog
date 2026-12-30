@@ -1,3 +1,8 @@
+---
+description: "目前已經從單純的酒譜查詢，慢慢迭代了一點社群功能，我還沒有要讓它失控，所以先不做留言系統。 但有另外我想嘗試的東西是通知小鈴鐺！"
+date: 2026-10-07 00:00:00
+---
+
 ![gh](https://raw.githubusercontent.com/penspulse326/penspulse326.github.io/images/1791371338000eh65sk.webp)
 
 目前已經從單純的酒譜查詢，慢慢迭代了一點社群功能，我還沒有要讓它失控，所以先不做留言系統。

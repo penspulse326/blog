@@ -1,3 +1,8 @@
+---
+description: "聊天功能來了！這部分開發完成後，本機端就差不多可以運行所有的核心功能了。 收發訊息 一樣讓 on 和 emit 驅動這個事件 CHATEVENT.SEND："
+date: 2025-09-18 00:00:00
+---
+
 ![gh](https://raw.githubusercontent.com/penspulse326/blog/images/1758129486000q34cql.png)
 
 聊天功能來了！這部分開發完成後，本機端就差不多可以運行所有的核心功能了。

@@ -1,3 +1,8 @@
+---
+description: "開始實作後端之前，看看 Agent 產出的計劃如何： 大概有遵守之前的要求，也有規劃要提交的 commit，那就來執行看看！"
+date: 2026-09-25 00:00:00
+---
+
 ![gh](https://raw.githubusercontent.com/penspulse326/penspulse326.github.io/images/1790290181000307ji4.webp)
 
 開始實作後端之前，看看 Agent 產出的計劃如何：

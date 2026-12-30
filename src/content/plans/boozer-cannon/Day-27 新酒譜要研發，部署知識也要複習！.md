@@ -1,3 +1,8 @@
+---
+description: "開發的任務到這裡已經差不多，接下來幾天應該都會談一些軟性的議題 XD 至於部署我沒有想要講太多流程或細節，但如果想真正理解部署在做什麼，我也推薦自己實際買網域和架機器來試試看。"
+date: 2026-10-11 00:00:00
+---
+
 ![gh](https://raw.githubusercontent.com/penspulse326/penspulse326.github.io/images/1791684003000xfjx7v.webp)
 
 開發的任務到這裡已經差不多，接下來幾天應該都會談一些軟性的議題 XD

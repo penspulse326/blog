@@ -1,3 +1,8 @@
+---
+description: "如果是個人研究、純屬玩玩，那麼開心就好！ 一旦專案的定位變成長期營運、系統開發等，那麼技術選型要考量的面向就很多！例如："
+date: 2025-09-09 00:00:00
+---
+
 ![gh](https://raw.githubusercontent.com/penspulse326/blog/images/17574267810008439ra.png)
 
 如果是個人研究、純屬玩玩，那麼開心就好！

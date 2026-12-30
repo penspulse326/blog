@@ -1,3 +1,8 @@
+---
+description: "灌水了四天後終於來到實作階段了！這次選用的也是我沒使用過的 UI 庫，又回到學習新東西的新鮮感了 XD 建置環境 React 的 UI 庫大多有附上 Next 的建置指南，跟著操作應該都沒問題（除非文件騙你）！"
+date: 2025-09-11 00:00:00
+---
+
 ![gh](https://raw.githubusercontent.com/penspulse326/blog/images/17575591610004vrldg.png)
 
 ~~灌水了四天後~~終於來到實作階段了！這次選用的也是我沒使用過的 UI 庫，又回到學習新東西的新鮮感了 XD

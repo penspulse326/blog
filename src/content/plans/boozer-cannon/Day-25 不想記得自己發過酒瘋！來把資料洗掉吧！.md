@@ -1,3 +1,8 @@
+---
+description: "目前填寫材料時，命中部分關鍵字時會像 Google 搜尋那樣推薦資料庫已經有的材料： 因為也開放填寫自訂材料，所以酒譜慢慢變多起來，就會有些亂填的東西要清理！"
+date: 2026-10-09 00:00:00
+---
+
 ![gh](https://raw.githubusercontent.com/penspulse326/penspulse326.github.io/images/1791498289000emigbg.webp)
 
 目前填寫材料時，命中部分關鍵字時會像 Google 搜尋那樣推薦資料庫已經有的材料：

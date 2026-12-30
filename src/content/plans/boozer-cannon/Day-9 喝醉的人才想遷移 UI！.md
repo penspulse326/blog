@@ -1,3 +1,8 @@
+---
+description: "Agent 是有能力一次完成很多改動的，所以像昨天犯了 commit 規則沒講清楚的錯，一定要在實作前確實說明清楚！ 專案開發大多有規定發佈流程，例如 Git Flow。但我自己很少在小專案做嚴格的環境分離和上版規則，branch 大多只會有 main 和 feature ，比較接近 TBD ..."
+date: 2026-09-23 00:00:00
+---
+
 ![gh](https://raw.githubusercontent.com/penspulse326/penspulse326.github.io/images/1790116731000dvq3yt.webp)
 
 Agent 是有能力一次完成很多改動的，所以像昨天犯了 commit 規則沒講清楚的錯，一定要在實作前確實說明清楚！

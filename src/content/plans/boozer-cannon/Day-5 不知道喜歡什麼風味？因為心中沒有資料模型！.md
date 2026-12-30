@@ -1,3 +1,8 @@
+---
+description: "我不太想要花時間實作複雜的帳號密碼管理，所以一律使用 Google 帳號登入註冊，以此為前提，讓 AI 設計一下資料模型吧！"
+date: 2026-09-19 00:00:00
+---
+
 ![gh](https://raw.githubusercontent.com/penspulse326/penspulse326.github.io/images/17897720650002jcvbu.webp)
 
 我不太想要花時間實作複雜的帳號密碼管理，所以一律使用 Google 帳號登入註冊，以此為前提，讓 AI 設計一下資料模型吧！

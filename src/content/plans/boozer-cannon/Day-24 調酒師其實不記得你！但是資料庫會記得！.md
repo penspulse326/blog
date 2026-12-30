@@ -1,3 +1,8 @@
+---
+description: "酒吧裡來來去去的客人很多，不常去的話店家應該不太會記得你 QQ 頂多想起一些上次的模糊記憶。 資料庫也一樣！為了能更快地想起這一切，索引就誕生了。"
+date: 2026-10-08 00:00:00
+---
+
 ![gh](https://raw.githubusercontent.com/penspulse326/penspulse326.github.io/images/1791463845000uz62sk.webp)
 
 酒吧裡來來去去的客人很多，不常去的話店家應該不太會記得你 QQ 頂多想起一些上次的模糊記憶。

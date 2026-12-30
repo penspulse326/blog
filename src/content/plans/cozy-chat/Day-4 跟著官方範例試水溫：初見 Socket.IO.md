@@ -1,3 +1,8 @@
+---
+description: "先前有提到 Socket.IO 封裝了 WebSocket 並加入一些實用的功能。接下來會跟著官方範例實作簡易聊天室，並補充一些知識。"
+date: 2025-09-05 00:00:00
+---
+
 ![gh](https://raw.githubusercontent.com/penspulse326/blog/images/17570642610004dxnea.png)
 先前有提到 Socket.IO 封裝了 WebSocket 並加入一些實用的功能。接下來會跟著[官方範例](https://socket.io/get-started/chat)實作簡易聊天室，並補充一些知識。
 

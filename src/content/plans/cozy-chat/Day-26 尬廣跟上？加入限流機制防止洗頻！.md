@@ -1,3 +1,8 @@
+---
+description: "蛤啦？說話啊？啞吧哦？沒廣了哦哈哈洗洗睡吧 Zz 在介面操作上，任何會去戳 API 的行為，都應該留意需不需要限流，這也常被做為經典考古題：Debounce & Throttle（防抖與節流）！"
+date: 2025-09-27 00:00:00
+---
+
 ![gh](https://raw.githubusercontent.com/penspulse326/blog/images/17589877640003x0877.png)
 
 ~~蛤啦？說話啊？啞吧哦？沒廣了哦哈哈洗洗睡吧 Zz~~

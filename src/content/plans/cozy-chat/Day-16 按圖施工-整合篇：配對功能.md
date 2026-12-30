@@ -1,3 +1,8 @@
+---
+description: "終於來到 MVP 的最後一關！ 接下來要整合實作好的後端功能，把在 index.html 確認過的事件流程搬過來。 index.html 是透過 CDN 載入 Socket.IO 套件，換到前端專案要安裝 socket.io-client 。"
+date: 2025-09-17 00:00:00
+---
+
 ![gh](https://raw.githubusercontent.com/penspulse326/blog/images/1758077395000i37za7.png)
 
 終於來到 MVP 的最後一關！

@@ -1,3 +1,8 @@
+---
+description: "終於來到後端服務的重頭戲，目前會先以本機 DB 來開發為主，等有一定的完成度再接上雲端的 MongoDB Atlas。 Docker 容器"
+date: 2025-09-14 00:00:00
+---
+
 ![gh](https://raw.githubusercontent.com/penspulse326/blog/images/1757852722000rlr76q.png)
 
 終於來到後端服務的重頭戲，目前會先以本機 DB 來開發為主，等有一定的完成度再接上雲端的 MongoDB Atlas。

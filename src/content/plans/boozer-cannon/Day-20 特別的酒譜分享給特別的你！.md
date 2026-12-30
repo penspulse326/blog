@@ -1,3 +1,8 @@
+---
+description: "把一些零星的設計問題處理掉之後，來把心目中的好酒分享出去吧！ 實作分享功能 用 navigator.share 就能叫出裝置的原生分享功能，但這邊我就不綁定特定平台的行為了，單純把網址跟罐頭訊息複製起來就好。"
+date: 2026-10-04 00:00:00
+---
+
 ![gh](https://raw.githubusercontent.com/penspulse326/penspulse326.github.io/images/17910831640007qtnzq.webp)
 
 把一些零星的設計問題處理掉之後，來把心目中的好酒分享出去吧！

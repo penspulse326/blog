@@ -1,3 +1,8 @@
+---
+description: "先前已經將前後端都部署到 Vercel 和 Render 上了，接下來只要把資料庫也改為官方的雲端資料庫 MongoDB Atlas，整個應用程式就算是可以上線使用了！"
+date: 2025-09-23 00:00:00
+---
+
 ![gh](https://raw.githubusercontent.com/penspulse326/blog/images/1758641062000i1wndf.png)
 
 先前已經將前後端都部署到 Vercel 和 Render 上了，接下來只要把資料庫也改為官方的雲端資料庫 MongoDB Atlas，整個應用程式就算是可以上線使用了！

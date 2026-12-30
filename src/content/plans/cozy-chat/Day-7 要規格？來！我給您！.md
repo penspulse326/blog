@@ -1,3 +1,8 @@
+---
+description: "雖然這次的 side project 是致敬 WooTalk，但該有的規格還是要畫出來！沒有一些基本資料來對照的話，一邊開發一邊想流程對我來說還蠻困難的。"
+date: 2025-09-08 00:00:00
+---
+
 ![gh](https://raw.githubusercontent.com/penspulse326/blog/images/1757323357000gnumr4.png)
 
 雖然這次的 side project 是致敬 WooTalk，但該有的規格還是要畫出來！沒有一些基本資料來對照的話，一邊開發一邊想流程對我來說還蠻困難的。

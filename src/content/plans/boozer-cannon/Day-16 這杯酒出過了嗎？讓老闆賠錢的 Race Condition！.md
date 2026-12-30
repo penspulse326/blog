@@ -1,3 +1,8 @@
+---
+description: "雖然前端通常會做 debounce 或 throttle，防止使用者瘋狂請求，不過這是前端的視角！後端本身是一個獨立的程序，它要面對的是無數個使用者，因此除了流量壓力之外，資料讀寫的正確也很重要。"
+date: 2026-09-30 00:00:00
+---
+
 ![gh](https://raw.githubusercontent.com/penspulse326/penspulse326.github.io/images/179071991600007eyy3.webp)
 
 雖然前端通常會做 debounce 或 throttle，防止使用者瘋狂請求，不過這是前端的視角！後端本身是一個獨立的程序，它要面對的是無數個使用者，因此除了流量壓力之外，資料讀寫的正確也很重要。

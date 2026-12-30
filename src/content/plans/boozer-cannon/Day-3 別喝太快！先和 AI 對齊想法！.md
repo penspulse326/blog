@@ -1,3 +1,8 @@
+---
+description: "前一篇我們談到 AI 的產出經常會附加一些我們不需要的東西，例如： 1. 不需要的功能 2. 不需要的程式碼 3. 不需要的文件說明"
+date: 2026-09-17 00:00:00
+---
+
 ![gh](https://raw.githubusercontent.com/penspulse326/penspulse326.github.io/images/1789596916000h9ifzv.webp)
 
 前一篇我們談到 AI 的產出經常會附加一些我們不需要的東西，例如：

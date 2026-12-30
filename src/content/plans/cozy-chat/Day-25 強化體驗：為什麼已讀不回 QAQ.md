@@ -1,3 +1,8 @@
+---
+description: "你以為看到對方幾分鐘、幾小時前的訊息就夠焦慮了嗎？ 不......還有更焦慮的，就是曾經困擾廣大網友們的「已讀」^O^ 功能分析"
+date: 2025-09-26 00:00:00
+---
+
 ![gh](https://raw.githubusercontent.com/penspulse326/blog/images/17588745020001wmw1t.png)
 
 你以為看到對方幾分鐘、幾小時前的訊息就夠焦慮了嗎？

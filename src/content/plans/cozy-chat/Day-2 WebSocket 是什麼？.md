@@ -1,3 +1,8 @@
+---
+description: "前陣子在學習 NestJS 時，在 Exception filters 的章節有看到 host 這個參數，型別限制了 3 種值：http、rpc、ws，才知道 WebSocket 也是一種協定，而不是單指特定的函式或套件："
+date: 2025-09-03 00:00:00
+---
+
 ![gh](https://raw.githubusercontent.com/penspulse326/blog/images/17568642750002ow1fn.png)
 
 前陣子在學習 NestJS 時，在 [Exception filters](https://docs.nestjs.com/exception-filters#arguments-host) 的章節有看到 `host` 這個參數，型別限制了 3 種值：`http`、`rpc`、`ws`，才知道 WebSocket 也是一種協定，而不是單指特定的函式或套件：

@@ -1,3 +1,8 @@
+---
+description: "酒譜除了記載配方，當然也要有美美的網美照成品照，所以要來串圖床了！ Cloudinary 這是 2 年多前我還在 火箭隊培訓營 製作我的轉職專題時就有用過的圖床服務，免費的額度給得多，串接也簡單，打到指定的 endpoint 並加上參數就可以串起來。"
+date: 2026-10-05 00:00:00
+---
+
 ![gh](https://raw.githubusercontent.com/penspulse326/penspulse326.github.io/images/1791151926000y12wvi.webp)
 
 酒譜除了記載配方，當然也要有美美的~~網美照~~成品照，所以要來串圖床了！

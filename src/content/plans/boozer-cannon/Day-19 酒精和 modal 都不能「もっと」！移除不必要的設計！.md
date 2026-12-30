@@ -1,3 +1,8 @@
+---
+description: "設計規則定調後，就要把一些功能頁面拆出來啦！總不可能什麼功能都是點下去再跳出 modal 吧？ Modal 的影響 用 Canvas 功能做的 prototype 大多都會變這樣，如果沒有特別指示跳轉，相關的功能大多會用 modal 實現。"
+date: 2026-10-03 00:00:00
+---
+
 ![gh](https://raw.githubusercontent.com/penspulse326/penspulse326.github.io/images/1790995061000d5g4dq.webp)
 
 設計規則定調後，就要把一些功能頁面拆出來啦！總不可能什麼功能都是點下去再跳出 modal 吧？

@@ -1,3 +1,8 @@
+---
+description: "在了解 WebScoket 與 Socket.IO 的運作方式後，就......該止癢了吧？接下來就要老老實實規劃專案該有的樣貌了！"
+date: 2025-09-07 00:00:00
+---
+
 ![gh](https://raw.githubusercontent.com/penspulse326/blog/images/1750173926000shit85.png)
 
 在了解 WebScoket 與 Socket.IO 的運作方式後，就......該止癢了吧？接下來就要老老實實規劃專案該有的樣貌了！

@@ -16,7 +16,17 @@ export default defineConfig({
     syntaxHighlight: false,
   },
   integrations: [
-    sitemap(),
+    sitemap({
+      filter: (page) => {
+        const pathname = new URL(page).pathname;
+        return (
+          pathname !== "/404" &&
+          pathname !== "/404.html" &&
+          !pathname.startsWith("/blog/tags") &&
+          !pathname.startsWith("/notes/tags")
+        );
+      },
+    }),
     {
       name: "satteri-enhancements",
       hooks: {

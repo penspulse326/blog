@@ -1,0 +1,97 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Icon from "../components/Icon.astro";
+import { SECTIONS, SITE } from "../site.config";
+
+const links = [
+  { href: "/", label: "回到首頁", icon: "home" },
+  { href: SECTIONS.blog.href, label: SECTIONS.blog.title, icon: "blog" },
+  { href: SECTIONS.plans.href, label: SECTIONS.plans.title, icon: "code" },
+  { href: SECTIONS.notes.href, label: SECTIONS.notes.title, icon: "notes" },
+];
+---
+
+<Layout
+  title={`找不到頁面 — ${SITE.title}`}
+  description="您造訪的頁面不存在或已被移除。"
+  currentPath="/404"
+  noindex
+>
+  <Breadcrumb items={[{ label: "404" }]} />
+
+  <section class="not-found">
+    <p class="status-code" aria-hidden="true">
+      404
+    </p>
+    <PageHeader
+      title="找不到這個頁面"
+      description="這個網址可能已經移動、刪除，或是輸入有誤。你可以從下方重新瀏覽網站內容。"
+    />
+
+    <nav class="not-found-actions" aria-label="前往其他頁面">
+      {links.map((item) => (
+        <a href={item.href} class="not-found-link">
+          <Icon name={item.icon} size="1rem" />
+          <span>{item.label}</span>
+        </a>
+      ))}
+    </nav>
+  </section>
+</Layout>
+
+<style>
+  .not-found {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-block-size: calc(100dvh - 18rem);
+    padding-block: var(--space-l);
+  }
+
+  .status-code {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--step-5);
+    font-weight: var(--font-weight-bold);
+    line-height: 1;
+    color: var(--primary);
+  }
+
+  .not-found-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs);
+    margin-block-start: var(--space-s);
+  }
+
+  .not-found-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    min-block-size: var(--control-size-compact);
+    padding: 0.375rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background-color: var(--card);
+    color: var(--foreground);
+    font-size: var(--step-xs);
+    font-weight: var(--font-weight-medium);
+    text-decoration: none;
+    transition:
+      border-color var(--motion-duration-fast) var(--motion-ease),
+      color var(--motion-duration-fast) var(--motion-ease);
+
+    &:hover,
+    &:focus-visible {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--ring);
+      outline-offset: 2px;
+    }
+  }
+</style>

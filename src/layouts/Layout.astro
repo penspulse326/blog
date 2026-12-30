@@ -10,12 +10,14 @@ interface Props {
   title?: string;
   description?: string;
   currentPath?: string;
+  noindex?: boolean;
 }
 
 const {
   title = SITE.title,
   description = SITE.description,
   currentPath = Astro.url.pathname,
+  noindex = false,
 } = Astro.props;
 
 const baseUrl = Astro.site?.href || SITE.url;
@@ -25,7 +27,7 @@ const canonicalUrl = new URL(normalizedPath, baseUrl).href;
 const ogImageUrl = new URL("/avatar.png", baseUrl).href;
 const gaMeasurementId = import.meta.env.PROD ? ANALYTICS.gaMeasurementId : "";
 const clarityProjectId = import.meta.env.PROD ? ANALYTICS.clarityProjectId : "";
-const adsenseClientId = import.meta.env.PROD ? ADSENSE.clientId : "";
+const adsenseClientId = import.meta.env.PROD && !noindex ? ADSENSE.clientId : "";
 ---
 
 <!doctype html>
@@ -35,6 +37,7 @@ const adsenseClientId = import.meta.env.PROD ? ADSENSE.clientId : "";
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
     <link rel="icon" href="/favicon.ico" />
     <link rel="icon" type="image/png" sizes="192x192" href="/logo.png" />
     <link rel="apple-touch-icon" href="/logo.png" />

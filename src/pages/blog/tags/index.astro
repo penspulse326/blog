@@ -8,7 +8,12 @@ const allPosts = await getAllBlogPosts();
 const sortedTags = getSortedBlogTags(allPosts);
 ---
 
-<Layout title="標籤 — Pen's Pulse" description="Pen's Pulse — 所有文章標籤" currentPath="/blog">
+<Layout
+  title="標籤 — Pen's Pulse"
+  description="Pen's Pulse — 所有文章標籤"
+  currentPath="/blog"
+  noindex
+>
   <Breadcrumb
     items={[
       { label: "文章", icon: "blog", href: "/blog" },

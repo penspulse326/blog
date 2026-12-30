@@ -8,7 +8,12 @@ const allNotes = await getAllNotes();
 const sortedCategories = getSortedNoteCategories(allNotes);
 ---
 
-<Layout title="主題 — Pen's Pulse" description="Pen's Pulse — 所有筆記主題" currentPath="/notes">
+<Layout
+  title="主題 — Pen's Pulse"
+  description="Pen's Pulse — 所有筆記主題"
+  currentPath="/notes"
+  noindex
+>
   <Breadcrumb
     items={[
       { label: "筆記", icon: "notes", href: "/notes" },
